@@ -1,0 +1,19 @@
+import RoyalPageHero from "@/components/Global/RoyalPageHero";
+import ProfileDemo from "./ProfileDemo";
+import Link from "next/link";
+
+export default function Profile() {
+  const title = "Demo Customer Profile";
+  let content;
+  content = <ProfileDemo />;
+  return (
+    <>
+      <RoyalPageHero title={title} />
+      <section
+        className={"mx-auto w-full max-w-7xl px-5 sm:px-8" + " py-6 md:py-9"}
+      >
+        {content}
+      </section>
+    </>
+  );
+}
