@@ -251,7 +251,7 @@ export default function HomeHero() {
                         loop
                         muted
                         playsInline
-                        controls
+                        // controls
                         preload="metadata"
                         aria-label="Birthday and anniversary private theatre celebrations at Carnival Castle Hyderabad"
                         className="absolute inset-0 h-full w-full object-cover object-center"

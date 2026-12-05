@@ -476,7 +476,7 @@ export default function HomeCelebrationVideos() {
                               muted
                               loop
                               playsInline
-                              controls={isActive}
+                              // controls={isActive}
                               preload={
                                 isActive && isVisible
                                   ? "auto"
