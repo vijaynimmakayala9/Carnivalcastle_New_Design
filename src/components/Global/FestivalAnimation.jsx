@@ -24,7 +24,7 @@ export function FestivalAnimationPlayer({
   html = "",
   enabled = true,
   duration = 10000,
-  oncePerSession = true,
+  oncePerSession = false,
   className = "",
 }) {
   const [run, setRun] = useState(null);

@@ -67,7 +67,7 @@ const cfg = (html) => ({
   enabled: true,
   version: 4,
   duration: FLYOVER_DURATION,
-  oncePerSession: true,
+  oncePerSession: false,
   html,
 });
 
