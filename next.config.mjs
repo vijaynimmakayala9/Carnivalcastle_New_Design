@@ -2,7 +2,6 @@
 
 const nextConfig = {
   poweredByHeader: false,
-
   images: {
     remotePatterns: [
       {
@@ -18,5 +17,4 @@ const nextConfig = {
     ],
   },
 };
-
 export default nextConfig;

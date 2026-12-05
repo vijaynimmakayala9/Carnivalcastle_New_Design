@@ -118,7 +118,7 @@ export function FestivalCTAIcon() {
 export function FestivalHeroGreeting() {
   const { festive, theme, design } = useFestival();
   return festive ? (
-    <div className="mb-5">
+    <div className="mb-3">
       <FestivalBadge />
       <p className="mt-3 text-sm font-semibold text-light-gold sm:text-base">
         {design.headline}
@@ -132,7 +132,7 @@ export function FestivalSection({ alternate, children }) {
   return (
     <section
       className={
-        "relative isolate overflow-hidden py-8 sm:py-10 lg:py-12 " +
+        "relative isolate overflow-hidden py-4 sm:py-5 lg:py-6 " +
         (festive
           ? alternate
             ? design.surface
@@ -155,7 +155,7 @@ export function FestivalPage({ children }) {
       id="main"
       data-festival-theme={active}
       className={
-        "relative isolate min-h-[65vh] " +
+        "relative isolate min-h-[40svh] " +
         (festive
           ? effectFor(active)?.surface || design.surface
           : "bg-light-surface")
@@ -169,7 +169,7 @@ export function FestivalPage({ children }) {
 export function FestivalFooterGreeting() {
   const { festive, theme, design } = useFestival();
   return festive ? (
-    <div className="relative isolate overflow-hidden border-b border-luxury-gold/30 bg-royal-purple px-5 py-8 text-center">
+    <div className="relative isolate overflow-hidden border-b border-luxury-gold/30 bg-royal-purple px-5 py-4 text-center">
       <FestivalScene dark />
       <FestivalTrim />
       <div className="relative mx-auto max-w-3xl">
@@ -188,7 +188,7 @@ export function FestivalFooterGreeting() {
 export function FestivalBookingAccent() {
   const { festive, theme } = useFestival();
   return festive ? (
-    <div className="mb-5 flex items-center gap-3 rounded-xl border border-gold-border bg-brand-white px-4 py-3">
+    <div className="mb-3 flex items-center gap-3 rounded-xl border border-gold-border bg-brand-white px-4 py-3">
       <FestivalIcon
         motif={theme.motif}
         className="size-9 shrink-0 text-royal-purple"

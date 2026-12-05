@@ -98,7 +98,6 @@ export const festivalThemes = {
     previewAccents: ["bg-luxury-gold", "bg-brand-white", "bg-[#C58AF2]"],
   },
 };
-
 export const festivalConfig = {
   defaultTheme: "royal",
   fixedTheme: null, // Set to 'diwali', 'christmas', etc. to override the schedule.
@@ -110,7 +109,6 @@ export const festivalConfig = {
     // No festival dates are assumed in the default configuration.
   ],
 };
-
 export function localDateKey(date, timezone = "Asia/Kolkata") {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: timezone,
@@ -121,7 +119,6 @@ export function localDateKey(date, timezone = "Asia/Kolkata") {
   const value = (name) => parts.find((p) => p.type === name).value;
   return `${value("year")}-${value("month")}-${value("day")}`;
 }
-
 export function resolveFestivalTheme(
   date = new Date(),
   config = festivalConfig,

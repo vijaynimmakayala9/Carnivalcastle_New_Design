@@ -7,7 +7,6 @@ import { FestivalAccent } from "@/components/Global/FestivalExperience";
 import { X } from "lucide-react";
 import { ChevronLeft } from "lucide-react";
 import { ChevronRight } from "lucide-react";
-
 export default function Gallery({ images }) {
   const [index, setIndex] = useState(null);
   const dialog = useRef(null);

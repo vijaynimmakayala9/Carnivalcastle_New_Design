@@ -2,12 +2,11 @@ import Link from "next/link";
 import { FestivalSection } from "@/components/Global/FestivalExperience";
 import { FestivalAccent } from "@/components/Global/FestivalExperience";
 import { faqs } from "@/data/faqs";
-
 function Section({ title, kicker, children, alternate = false }) {
   return (
     <FestivalSection alternate={alternate}>
-      <div className={"mx-auto w-full max-w-7xl px-5 sm:px-8"}>
-        <div className="mb-8 max-w-3xl">
+      <div className={"mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8"}>
+        <div data-scroll-reveal="up" className="mb-4 max-w-3xl">
           {kicker && (
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-royal-purple">
               {kicker}
@@ -23,15 +22,14 @@ function Section({ title, kicker, children, alternate = false }) {
     </FestivalSection>
   );
 }
-
 function FAQs({ items }) {
   return (
-    <div className="max-w-4xl space-y-3">
+    <div data-scroll-reveal="fade" className="max-w-4xl space-y-3">
       {items.map(({ q, a }) => (
         <details
           key={q}
           className={
-            "rounded-2xl border border-default-border bg-brand-white p-5 shadow-sm"
+            "rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm"
           }
         >
           <summary className="cursor-pointer font-bold text-primary-text">
@@ -43,13 +41,12 @@ function FAQs({ items }) {
     </div>
   );
 }
-
 export default function HomeFAQs() {
   return (
     <Section title="Frequently asked questions">
       <FAQs items={(faqs.birthday || []).slice(0, 3)} />
       <Link
-        className="mt-5 inline-block font-bold text-royal-purple underline"
+        className="mt-3 inline-block font-bold text-royal-purple underline"
         href="/faqs"
       >
         More FAQs

@@ -7,12 +7,11 @@ import {
 } from "@/components/Global/FestivalExperience";
 import PackageCards from "@/components/Global/PackageCards";
 import { packages } from "@/data/packages";
-
 export default function Packages() {
   return (
     <>
       {/* Dedicated packages page hero and breadcrumb */}
-      <div className="relative isolate overflow-hidden bg-linear-to-br from-deep-purple via-royal-purple to-deep-purple py-10 text-white sm:py-14 lg:py-16">
+      <div className="relative isolate overflow-hidden bg-linear-to-br from-deep-purple via-royal-purple to-deep-purple py-5 text-white sm:py-7 lg:py-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-36 -z-10 size-96 rounded-full border border-light-gold/25"
@@ -21,7 +20,7 @@ export default function Packages() {
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-24 -z-10 size-72 rounded-full border border-light-gold/15"
         />
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8">
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-sm"
@@ -39,7 +38,7 @@ export default function Packages() {
               Celebration Packages
             </span>
           </nav>
-          <div className="mt-7 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-light-gold">
+          <div className="mt-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-light-gold">
             <Crown size={18} aria-hidden="true" /> Your moments · Our magic
           </div>
           <h1 className="mt-3 font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-[66px]">
@@ -59,7 +58,10 @@ export default function Packages() {
           aria-labelledby="packages-compare-title"
           className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
         >
-          <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+          <div
+            data-scroll-reveal="up"
+            className="mx-auto mb-4 max-w-3xl text-center sm:mb-5"
+          >
             <p className="mb-3 flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-royal-purple">
               <span aria-hidden="true" className="h-px w-8 bg-luxury-gold" />
               Choose your experience
@@ -76,9 +78,11 @@ export default function Packages() {
               special effects, cakes and memories included in each plan.
             </p>
           </div>
-
           <PackageCards packages={packages} />
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-luxury-gold/40 bg-brand-white p-5 sm:flex-row sm:items-center sm:p-6">
+          <div
+            data-scroll-reveal="fade"
+            className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-luxury-gold/40 bg-brand-white p-3 sm:flex-row sm:items-center sm:p-4"
+          >
             <div>
               <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-primary-text">
                 <Sparkles

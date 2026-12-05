@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Crown, Sparkles } from "lucide-react";
 import { FestivalScene, FestivalStripe } from "./FestivalExperience";
-
 export default function RoyalPageHero({ title }) {
   return (
     <header className="royal-page-hero relative isolate overflow-hidden text-white">
@@ -11,7 +10,7 @@ export default function RoyalPageHero({ title }) {
         <i />
         <i />
       </div>
-      <div className="relative mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-10">
+      <div className="relative mx-auto max-w-7xl px-4 py-4 sm:px-8 sm:py-5">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-2 text-xs text-light-gold"

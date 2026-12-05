@@ -14,7 +14,6 @@ import { packages } from "@/data/packages";
 import PackageCards from "@/components/Global/PackageCards";
 import { gallery } from "@/data/site";
 import { faqs } from "@/data/faqs";
-
 function CTA({
   href = "/booknow",
   children = "Plan your celebration",
@@ -46,29 +45,28 @@ function CTA({
     </Link>
   );
 }
-
 function Hero({ title, description, image, home = false }) {
   return (
     <MouseParallax home={home}>
       <div
         className={
-          "mx-auto w-full max-w-7xl px-5 sm:px-8" +
-          " grid items-center gap-6 py-8 md:py-12 " +
+          "mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8" +
+          " grid items-center gap-4 py-4 md:py-6 " +
           (image ? "lg:grid-cols-[1fr_0.95fr]" : "")
         }
       >
         <div className="order-2 lg:order-1">
           <FestivalHeroGreeting />
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-light-gold">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-light-gold">
             Carnival Castle · Hyderabad
           </p>
           <h1 className="max-w-4xl font-serif text-4xl font-bold leading-[1.12] text-white-text sm:text-5xl lg:text-[66px]">
             {title}
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-light-lavender md:text-lg">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-light-lavender md:text-lg">
             {description}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-wrap gap-3">
             <CTA magnetic>Book Now</CTA>
             {home && (
               <a
@@ -102,12 +100,11 @@ function Hero({ title, description, image, home = false }) {
     </MouseParallax>
   );
 }
-
 function Section({ title, kicker, children, alternate = false }) {
   return (
     <FestivalSection alternate={alternate}>
-      <div className={"mx-auto w-full max-w-7xl px-5 sm:px-8"}>
-        <div className="mb-5 max-w-3xl">
+      <div className={"mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8"}>
+        <div data-scroll-reveal="up" className="mb-3 max-w-3xl">
           {kicker && (
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-royal-purple">
               {kicker}
@@ -123,7 +120,6 @@ function Section({ title, kicker, children, alternate = false }) {
     </FestivalSection>
   );
 }
-
 function FAQs({ items }) {
   return (
     <div className="max-w-4xl space-y-3">
@@ -131,7 +127,7 @@ function FAQs({ items }) {
         <details
           key={q}
           className={
-            "rounded-2xl border border-default-border bg-brand-white p-5 shadow-sm"
+            "rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm"
           }
         >
           <summary className="cursor-pointer font-bold text-primary-text">
@@ -143,7 +139,6 @@ function FAQs({ items }) {
     </div>
   );
 }
-
 export default function OccasionDetail({ occasion: o }) {
   return (
     <>

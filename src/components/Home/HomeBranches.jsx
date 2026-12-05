@@ -2,12 +2,11 @@ import { FestivalSection } from "@/components/Global/FestivalExperience";
 import { FestivalAccent } from "@/components/Global/FestivalExperience";
 import { locations } from "@/data/site";
 import { MapPin } from "lucide-react";
-
 function Section({ title, kicker, children, alternate = false }) {
   return (
     <FestivalSection alternate={alternate}>
-      <div className={"mx-auto w-full max-w-7xl px-5 sm:px-8"}>
-        <div className="mb-8 max-w-3xl">
+      <div className={"mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8"}>
+        <div data-scroll-reveal="up" className="mb-4 max-w-3xl">
           {kicker && (
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-royal-purple">
               {kicker}
@@ -23,15 +22,15 @@ function Section({ title, kicker, children, alternate = false }) {
     </FestivalSection>
   );
 }
-
 function Branches({ locations }) {
   return (
     <div className="grid gap-4 sm:grid-cols-3">
       {locations.map((l) => (
         <article
+          data-scroll-reveal="up"
           key={l.name}
           className={
-            "royal-location-ticket rounded-2xl border border-default-border bg-brand-white p-5 shadow-sm"
+            "royal-location-ticket rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm"
           }
         >
           <div className="flex justify-between">
@@ -54,7 +53,6 @@ function Branches({ locations }) {
     </div>
   );
 }
-
 export default function HomeBranches() {
   return (
     <Section alternate title="Our branches">

@@ -1,4 +1,5 @@
 "use client";
+import LogoLoader from "@/components/Global/LogoLoader";
 import RoyalBookingProgress from "@/components/Global/RoyalBookingProgress";
 import { theaters } from "@/data/site";
 import { occasions } from "@/data/site";
@@ -15,7 +16,6 @@ import { packages } from "@/data/packages";
 import { validate } from "@/lib/booking";
 import { FestivalBookingAccent } from "@/components/Global/FestivalExperience";
 import { ArrowLeft } from "lucide-react";
-
 const flows = {
   basic: [
     ["/booknow", "Venue"],
@@ -37,10 +37,9 @@ const flows = {
     ["/checkout", "Checkout"],
   ],
 };
-
 function Summary({ state, patch }) {
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <dl className="grid gap-3 sm:grid-cols-2">
         {[
           ["Location", state.location],
@@ -85,13 +84,12 @@ function Summary({ state, patch }) {
     </div>
   );
 }
-
 function Price({ state }) {
   const t = totals(state);
   return (
     <aside
       className={
-        "royal-booking-panel rounded-2xl border border-default-border bg-brand-white p-4 sm:p-5 shadow-sm" +
+        "royal-booking-panel rounded-2xl border border-default-border bg-brand-white p-4 sm:p-3 shadow-sm" +
         " royal-summary h-fit lg:sticky lg:top-32"
       }
     >
@@ -123,7 +121,6 @@ function Price({ state }) {
     </aside>
   );
 }
-
 export default function BookingSummary({ selectedTheatre } = {}) {
   const stage = "bookingsummary";
   const { state, dispatch, ready } = useBooking();
@@ -227,25 +224,20 @@ export default function BookingSummary({ selectedTheatre } = {}) {
     if (stage === "checkout") return;
     router.push(flow[idx + 1]?.[0] || "/booknow");
   }
-  if (!ready)
-    return (
-      <div
-        className={"mx-auto w-full max-w-7xl px-5 sm:px-8" + " py-20"}
-        role="status"
-      >
-        Loading booking preview…
-      </div>
-    );
+  if (!ready) return <LogoLoader label="Preparing your booking" />;
   let body;
   body = <Summary state={state} patch={patch} />;
   return (
     <section
       data-no-motion
-      className={"mx-auto w-full max-w-7xl px-5 sm:px-8" + " py-5 md:py-8"}
+      className={
+        "mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8" + " py-3 md:py-4"
+      }
     >
+      {idx >= 0 && <RoyalBookingProgress flow={flow} index={idx} />}
       <FestivalBookingAccent />
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-serif text-4xl font-bold">{title}</h1>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="font-serif text-2xl font-bold sm:text-4xl">{title}</h1>
         <Link
           href={combo ? "/booknow" : "/comboform"}
           className="font-bold text-royal-purple underline"
@@ -253,16 +245,15 @@ export default function BookingSummary({ selectedTheatre } = {}) {
           {combo ? "Basic booking" : "Combo booking"}
         </Link>
       </div>
-      <p className="mb-6 rounded-xl border border-gold-border bg-light-lavender p-4 text-sm">
+      <p className="mb-4 rounded-xl border border-gold-border bg-light-lavender p-4 text-sm">
         Frontend demonstration only — no live availability, real prices,
         reservations or payments.
       </p>
-      {idx >= 0 && <RoyalBookingProgress flow={flow} index={idx} />}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(250px,320px)]">
         <div
           className={
-            "royal-booking-panel rounded-2xl border border-default-border bg-brand-white p-4 sm:p-5 shadow-sm" +
-            " space-y-6"
+            "royal-booking-panel rounded-2xl border border-default-border bg-brand-white p-4 sm:p-3 shadow-sm" +
+            " space-y-4"
           }
         >
           {body}
@@ -280,7 +271,7 @@ export default function BookingSummary({ selectedTheatre } = {}) {
               </Link>
             </p>
           )}
-          <div className="flex flex-wrap justify-between gap-3 border-t border-default-border pt-5">
+          <div className="flex flex-wrap justify-between gap-3 border-t border-default-border pt-3">
             <Link
               className={
                 "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple focus-visible:ring-2 focus-visible:ring-light-gold disabled:cursor-not-allowed disabled:opacity-50 bg-royal-purple text-white-text hover:bg-deep-purple"

@@ -6,7 +6,6 @@ import {
 } from "@/components/OurServices/servicesData";
 import { metadataFor } from "@/lib/seo";
 import { site } from "@/data/site";
-
 const canonical = `${site.url}/services`;
 const image = {
   url: "/images/a2.webp",
@@ -20,7 +19,6 @@ export const metadata = {
   openGraph: { ...base.openGraph, locale: "en_IN", images: [image] },
   twitter: { ...base.twitter, images: [image.url] },
 };
-
 export default function Page() {
   const schema = {
     "@context": "https://schema.org",

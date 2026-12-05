@@ -2,12 +2,11 @@
 import { useState } from "react";
 import { FestivalBookingAccent } from "@/components/Global/FestivalExperience";
 import { FestivalAccent } from "@/components/Global/FestivalExperience";
-
 export default function ProfileDemo() {
   const [tab, setTab] = useState("Overview");
   const [points, setPoints] = useState(250);
   return (
-    <div className="space-y-5" data-no-motion>
+    <div className="space-y-3" data-no-motion>
       <FestivalBookingAccent />
       <p className="rounded-xl bg-light-lavender p-4">
         Demo profile only. No login, account or real rewards are connected.
@@ -36,7 +35,7 @@ export default function ProfileDemo() {
       </div>
       <div
         className={
-          "royal-document rounded-2xl border border-default-border bg-brand-white p-5 shadow-sm"
+          "royal-document rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm"
         }
       >
         <h2 className="flex items-center justify-between gap-2 font-serif text-2xl font-bold">

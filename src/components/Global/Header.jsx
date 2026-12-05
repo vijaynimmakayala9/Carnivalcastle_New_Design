@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -41,7 +40,6 @@ import { FestivalStripe } from "./FestivalExperience";
 import { FestivalTrim } from "./FestivalArtwork";
 import { FestivalIcon } from "./FestivalDecorations";
 import { FaWhatsapp } from "react-icons/fa";
-
 const mainLinks = [
   ["Home", "/", Home],
   ["About Us", "/about", Info],
@@ -95,7 +93,6 @@ const socialLinks = [
     Facebook,
   ],
 ];
-
 export default function Header() {
   const path = usePathname() || "/";
   const { preview, setPreview, active, theme, festive, effects, setEffects } =
@@ -109,7 +106,6 @@ export default function Header() {
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
-
   const isActive = (href) => {
     if (href === "/") return path === "/";
     if (href === "/locations")
@@ -126,7 +122,6 @@ export default function Header() {
     "--nav-mid": theme.navigation.mid,
     "--nav-accent": theme.navigation.accent,
   };
-
   function openPanel(nextPanel, event) {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
@@ -147,14 +142,12 @@ export default function Header() {
     setShowHeader(true);
     let lastY = Math.max(0, window.scrollY);
     let frame = null;
-
     function handleScroll() {
       if (frame !== null) return;
       frame = window.requestAnimationFrame(() => {
         frame = null;
         const currentY = Math.max(0, window.scrollY);
         const delta = currentY - lastY;
-
         if (currentY <= 50 || drawerOpen || moreOpen) {
           setShowHeader(true);
           lastY = currentY;
@@ -167,14 +160,12 @@ export default function Header() {
         }
       });
     }
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
   }, [path, drawerOpen, moreOpen]);
-
   useEffect(() => {
     if (!moreOpen) return;
     function outside(event) {
@@ -183,7 +174,6 @@ export default function Header() {
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, [moreOpen]);
-
   useEffect(() => {
     if (!drawerOpen) return;
     const body = document.body;
@@ -193,7 +183,6 @@ export default function Header() {
       if (!wasLocked) body.classList.remove("overflow-hidden");
     };
   }, [drawerOpen]);
-
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1280px)");
     function onResize(event) {
@@ -204,15 +193,10 @@ export default function Header() {
     desktop.addEventListener("change", onResize);
     return () => desktop.removeEventListener("change", onResize);
   }, [panel]);
-
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full border-b border-default-border bg-brand-white shadow-sm transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
-          showHeader || drawerOpen || moreOpen
-            ? "translate-y-0"
-            : "-translate-y-full"
-        }`}
+        className={`sticky top-0 z-40 w-full border-b border-default-border bg-brand-white shadow-sm transition-transform duration-300 ease-in-out motion-reduce:transition-none ${showHeader || drawerOpen || moreOpen ? "translate-y-0" : "-translate-y-full"}`}
         data-festival-theme={active}
         style={navigationColors}
         onFocusCapture={() => setShowHeader(true)}
@@ -364,7 +348,6 @@ export default function Header() {
             </Link>
           </nav>
         </div>
-
         {/* Mobile: compact app bar instead of a second full navigation row. */}
         <div className="flex min-w-0 items-center gap-2 px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))] xl:hidden sm:px-5">
           <button
@@ -424,7 +407,6 @@ export default function Header() {
             </a>
           )}
         </div>
-
         {/* A small greeting ribbon is enough; the theme picker lives in a dialog. */}
         <div
           className={`relative isolate flex items-center justify-between gap-2 overflow-hidden px-3 py-1.5 sm:px-6 ${festive ? "bg-linear-to-r from-[var(--nav-dark)] to-[var(--nav-mid)] text-white-text" : "bg-light-surface text-royal-purple"}`}
@@ -460,7 +442,6 @@ export default function Header() {
         </div>
         <FestivalStripe />
       </header>
-
       {/* Fixed bottom navigation for phones and tablets, including safe-area insets. */}
       <nav
         aria-label="Mobile bottom navigation"
@@ -513,7 +494,6 @@ export default function Header() {
           </button>
         </div>
       </nav>
-
       {/* Native modal dialog: focus containment, Escape, inert background, and sidebar layout. */}
       <dialog
         style={navigationColors}

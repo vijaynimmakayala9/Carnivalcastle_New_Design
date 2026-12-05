@@ -72,7 +72,7 @@ test("festival theme is connected to hero, sections, cards, gallery and booking 
     source("components/Global/Animations.jsx"),
     /<FestivalScene dark reactive\s*\/>/,
   );
-  assert.match(source("components/Home/Gallery.jsx"), /<FestivalAccent/);
+  assert.match(source("components/Global/Gallery.jsx"), /<FestivalAccent/);
   assert.equal(
     (
       source("components/BookNow/BookNow.jsx").match(

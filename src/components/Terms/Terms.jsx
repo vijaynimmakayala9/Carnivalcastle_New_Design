@@ -1,14 +1,13 @@
 import RoyalPageHero from "@/components/Global/RoyalPageHero";
 import { site } from "@/data/site";
 import Link from "next/link";
-
 export default function Terms() {
   const title = "Terms & Conditions";
   let content;
   content = (
     <div
       className={
-        "royal-document mx-auto max-w-4xl rounded-2xl border border-default-border bg-brand-white p-5 sm:p-8 shadow-sm"
+        "royal-document mx-auto max-w-4xl rounded-2xl border border-default-border bg-brand-white p-3 sm:p-4 shadow-sm"
       }
     >
       <p className="leading-relaxed">
@@ -28,7 +27,9 @@ export default function Terms() {
     <>
       <RoyalPageHero title={title} />
       <section
-        className={"mx-auto w-full max-w-7xl px-5 sm:px-8" + " py-6 md:py-9"}
+        className={
+          "mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8" + " py-4 md:py-9"
+        }
       >
         {content}
       </section>

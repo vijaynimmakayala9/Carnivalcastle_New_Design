@@ -76,7 +76,7 @@ test("desktop, mobile drawer, footer and home link to services", () => {
   assert.equal([...header.matchAll(/mainLinks\.map/g)].length, 2);
   assert.match(
     read("src/components/Global/Footer.jsx"),
-    /\["Our Services", "\/services"\]/,
+    /name: "Our services", href: "\/services"/,
   );
   assert.match(
     read("src/components/Home/HomeServices.jsx"),

@@ -4,7 +4,6 @@ import {
 } from "@/components/Global/FestivalExperience";
 import PackageCards from "@/components/Global/PackageCards";
 import { packages } from "@/data/packages";
-
 export default function HomePackages() {
   return (
     <FestivalSection>
@@ -12,7 +11,10 @@ export default function HomePackages() {
         aria-labelledby="home-packages-title"
         className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto mb-5 max-w-3xl text-center sm:mb-7">
+        <div
+          data-scroll-reveal="up"
+          className="mx-auto mb-3 max-w-3xl text-center sm:mb-4"
+        >
           <p className="mb-3 flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-royal-purple">
             <span aria-hidden="true" className="h-px w-8 bg-luxury-gold" />
             Choose your experience
@@ -29,7 +31,6 @@ export default function HomePackages() {
             special effects, cakes and memories included in each plan.
           </p>
         </div>
-
         <PackageCards packages={packages} />
       </section>
     </FestivalSection>

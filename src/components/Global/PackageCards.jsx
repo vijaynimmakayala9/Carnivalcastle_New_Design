@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -52,15 +51,12 @@ const inclusionMedia = [
   { match: /^Videography/i, icon: Video },
   { match: /^Hall Fog/i, icon: Cloud },
 ];
-
 const HIGHLIGHT_INTERVAL = 1000;
-
 const planStyles = {
   Standard: { gradient: "from-[#64227D] to-[#370D50]", icon: Gift },
   Special: { gradient: "from-[#510A68] to-[#26083F]", icon: Crown },
   Premium: { gradient: "from-[#68441F] to-[#2E133D]", icon: Sparkles },
 };
-
 export default function PackageCards({
   packages = [],
   selectedPlan,
@@ -88,14 +84,12 @@ export default function PackageCards({
     const updateMobile = () => setIsMobile(mobile.matches);
     const updateMotion = () => setReducedMotion(motion.matches);
     const updateVisibility = () => setPageVisible(!document.hidden);
-
     updateMobile();
     updateMotion();
     updateVisibility();
     mobile.addEventListener("change", updateMobile);
     motion.addEventListener("change", updateMotion);
     document.addEventListener("visibilitychange", updateVisibility);
-
     const observer =
       typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(([entry]) =>
@@ -104,7 +98,6 @@ export default function PackageCards({
         : null;
     if (observer && track.current) observer.observe(track.current);
     else setSectionVisible(true);
-
     return () => {
       observer?.disconnect();
       mobile.removeEventListener("change", updateMobile);
@@ -122,7 +115,6 @@ export default function PackageCards({
     }, HIGHLIGHT_INTERVAL);
     return () => window.clearInterval(timer);
   }, [highlightsPlaying, reducedMotion, sectionVisible, pageVisible]);
-
   function goTo(index, smooth = true) {
     const el = track.current;
     const card = cards.current[index];
@@ -141,7 +133,6 @@ export default function PackageCards({
     });
     setActive(index);
   }
-
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
     const center = () => {
@@ -151,7 +142,6 @@ export default function PackageCards({
     mq.addEventListener("change", center);
     return () => mq.removeEventListener("change", center);
   }, [initial]);
-
   function onScroll() {
     const el = track.current;
     if (!el || !window.matchMedia("(max-width: 767px)").matches) return;
@@ -170,9 +160,7 @@ export default function PackageCards({
     });
     setActive(nearest);
   }
-
   if (!packages.length) return null;
-
   return (
     <div className="min-w-0 w-full">
       {/* Let customers pause the continuous highlight while comparing plans. */}
@@ -192,20 +180,19 @@ export default function PackageCards({
           </button>
         </div>
       )}
-
       <div
+        data-scroll-reveal={onSelect ? undefined : "fade"}
         ref={track}
         onScroll={onScroll}
         role="region"
         aria-label="Celebration packages"
-        className="relative flex snap-x snap-mandatory items-stretch gap-2 overflow-x-auto px-[10%] scroll-px-[10%] py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-3 lg:gap-6"
+        className="relative flex snap-x snap-mandatory items-stretch gap-2 overflow-x-auto px-[10%] scroll-px-[10%] py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:px-0 lg:grid-cols-3 lg:gap-4"
       >
         {packages.map((p, planIndex) => {
           const featured = p.title === "Special";
           const selected = selectedPlan === p.title;
           const style = planStyles[p.title] || planStyles.Standard;
           const PlanIcon = style.icon;
-
           return (
             <article
               ref={(el) => {
@@ -216,7 +203,7 @@ export default function PackageCards({
             >
               {/* Package header */}
               <div
-                className={`relative isolate overflow-hidden bg-linear-to-br ${style.gradient} p-5 text-white sm:p-6`}
+                className={`relative isolate overflow-hidden bg-linear-to-br ${style.gradient} p-3 text-white sm:p-4`}
               >
                 <span
                   aria-hidden="true"
@@ -247,7 +234,6 @@ export default function PackageCards({
                 </span>
               </div>
               <FestivalStripe />
-
               {/* All inclusion icons and their original names */}
               <div className="flex flex-1 flex-col p-3 sm:p-4">
                 <div className="mb-3 flex items-center gap-2 px-1">
@@ -272,15 +258,10 @@ export default function PackageCards({
                       !reducedMotion &&
                       (!isMobile || active === planIndex) &&
                       highlightIndex % p.includes.length === index;
-
                     return (
                       <li
                         key={`${item}-${index}`}
-                        className={`group/tile relative flex min-w-0 flex-col overflow-hidden rounded-xl border transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none ${
-                          isHighlighted
-                            ? "border-luxury-gold bg-[#FFF4D0] shadow-[inset_0_0_0_1px_#D7B64B,0_3px_12px_rgba(215,182,75,0.28)]"
-                            : "border-default-border bg-light-surface hover:border-luxury-gold"
-                        }`}
+                        className={`group/tile relative flex min-w-0 flex-col overflow-hidden rounded-xl border transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none ${isHighlighted ? "border-luxury-gold bg-[#FFF4D0] shadow-[inset_0_0_0_1px_#D7B64B,0_3px_12px_rgba(215,182,75,0.28)]" : "border-default-border bg-light-surface hover:border-luxury-gold"}`}
                       >
                         {/* Small golden sparkle follows the highlighted icon. */}
                         <Sparkles
@@ -290,11 +271,7 @@ export default function PackageCards({
                         />
                         <div className="relative flex justify-center pt-3">
                           <span
-                            className={`grid size-11 place-items-center rounded-2xl border transition-[background-color,border-color,color,transform,box-shadow] duration-300 motion-reduce:transition-none ${
-                              isHighlighted
-                                ? "scale-105 border-luxury-gold bg-luxury-gold text-deep-purple shadow-[0_3px_10px_rgba(215,182,75,0.35)]"
-                                : "border-luxury-gold/30 bg-light-lavender text-royal-purple group-hover/tile:scale-110"
-                            }`}
+                            className={`grid size-11 place-items-center rounded-2xl border transition-[background-color,border-color,color,transform,box-shadow] duration-300 motion-reduce:transition-none ${isHighlighted ? "scale-105 border-luxury-gold bg-luxury-gold text-deep-purple shadow-[0_3px_10px_rgba(215,182,75,0.35)]" : "border-luxury-gold/30 bg-light-lavender text-royal-purple group-hover/tile:scale-110"}`}
                           >
                             <Icon
                               size={23}
@@ -314,7 +291,7 @@ export default function PackageCards({
                     );
                   })}
                 </ul>
-                <div className="mt-auto pt-5">
+                <div className="mt-auto pt-3">
                   {onSelect ? (
                     <button
                       type="button"

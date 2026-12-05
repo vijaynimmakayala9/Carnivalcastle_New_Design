@@ -4,7 +4,6 @@ import { MagneticButton } from "@/components/Global/Animations";
 import { FestivalCTAIcon } from "@/components/Global/FestivalExperience";
 import { ArrowUpRight } from "lucide-react";
 import { blogs } from "@/data/blogs";
-
 function CTA({
   href = "/booknow",
   children = "Plan your celebration",
@@ -36,20 +35,21 @@ function CTA({
     </Link>
   );
 }
-
 export default async function BlogsDetail({ params }) {
   const { slug } = await params;
   const b = blogs.find((b) => b.slug === slug);
   if (!b) notFound();
   return (
-    <section className={"mx-auto w-full max-w-7xl px-5 sm:px-8" + " py-8"}>
-      <h1 className="mb-6 font-serif text-4xl font-bold">{b.title}</h1>
+    <section
+      className={"mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8" + " py-4"}
+    >
+      <h1 className="mb-4 font-serif text-4xl font-bold">{b.title}</h1>
       <div
         className={
-          "royal-document rounded-2xl border border-default-border bg-brand-white p-5 shadow-sm"
+          "royal-document rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm"
         }
       >
-        <p className="mb-5 text-secondary-text">
+        <p className="mb-3 text-secondary-text">
           The original body contains another brand’s content. A verified
           Carnival Castle version is not available in the supplied source.
         </p>

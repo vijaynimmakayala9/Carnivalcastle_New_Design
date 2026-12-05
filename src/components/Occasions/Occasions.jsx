@@ -4,7 +4,7 @@ import { FestivalStripe } from "@/components/Global/FestivalExperience";
 export default function Occasions() {
   return (
     <>
-      <div className="relative overflow-hidden bg-linear-to-br from-deep-purple via-royal-purple to-deep-purple px-5 py-10 text-white sm:py-14">
+      <div className="relative overflow-hidden bg-linear-to-br from-deep-purple via-royal-purple to-deep-purple px-5 py-5 text-white sm:py-7">
         <div className="mx-auto max-w-7xl">
           <nav aria-label="Breadcrumb" className="text-sm text-light-gold">
             <Link href="/">Home</Link> / Occasions

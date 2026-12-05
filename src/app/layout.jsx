@@ -1,3 +1,4 @@
+import ScrollReveal from "@/components/Global/ScrollReveal";
 import { FestivalProvider } from "@/context/FestivalContext";
 import { FestivalPage } from "@/components/Global/FestivalExperience";
 import "./globals.css";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }) {
             <Footer />
           </BookingProvider>
         </FestivalProvider>
+        <ScrollReveal />
         <CursorFollower />
         <a
           href={site.whatsapp}

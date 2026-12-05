@@ -5,7 +5,6 @@ import { useEffect } from "react";
 import { FestivalBookingAccent } from "@/components/Global/FestivalExperience";
 import { CheckCircle } from "lucide-react";
 import Link from "next/link";
-
 export default function PaymentSuccess() {
   const stage = "payment-success";
   const { state, dispatch, ready } = useBooking();
@@ -30,12 +29,22 @@ export default function PaymentSuccess() {
     ((stage === "payment-success" && state.status === "success") ||
       (stage === "payment-fail" && state.status === "fail"));
   return (
-    <section data-no-motion className="mx-auto max-w-2xl px-5 py-8">
+    <section data-no-motion className="mx-auto max-w-2xl px-5 py-4">
+      <nav
+        aria-label="Booking breadcrumb"
+        className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-royal-purple"
+      >
+        <Link href="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/bookingsummary">Booking summary</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Payment status</span>
+      </nav>
       <FestivalBookingAccent />
       <div
         className={
-          "royal-document rounded-2xl border border-default-border bg-brand-white p-5 shadow-sm" +
-          " space-y-5 text-center"
+          "royal-document rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm" +
+          " space-y-3 text-center"
         }
       >
         {stage === "payment-processing" ? (

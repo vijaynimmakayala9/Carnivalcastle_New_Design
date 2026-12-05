@@ -185,33 +185,24 @@ export function CursorFollower() {
   const orbit = useRef(null);
   const dot = useRef(null);
   const spotlight = useRef(null);
-
   useEffect(() => {
     const mq = window.matchMedia(
       "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
-
     const r = ring.current;
     const o = orbit.current;
     const d = dot.current;
     const s = spotlight.current;
-
     if (!r || !o || !d || !s) return;
-
     let frame = 0;
-
     let x = 0;
     let y = 0;
-
     let tx = 0;
     let ty = 0;
-
     let scale = 1;
     let targetScale = 1;
-
     let spotlightScale = 0.5;
     let targetSpotlightScale = 0.5;
-
     let shown = false;
     let mode = "normal";
 
@@ -219,15 +210,12 @@ export function CursorFollower() {
 
     function hide() {
       cancelAnimationFrame(frame);
-
       frame = 0;
       shown = false;
       mode = "normal";
-
       r.style.opacity = "0";
       d.style.opacity = "0";
       s.style.opacity = "0";
-
       o.style.animationPlayState = "paused";
     }
 
@@ -239,13 +227,11 @@ export function CursorFollower() {
         translate(-50%, -50%)
         scale(${scale})
       `;
-
       d.style.transform = `
         translate3d(${tx}px, ${ty}px, 0)
         translate(-50%, -50%)
         scale(${mode === "interactive" ? 0.65 : 1})
       `;
-
       s.style.transform = `
         translate3d(${x}px, ${y}px, 0)
         translate(-50%, -50%)
@@ -257,26 +243,17 @@ export function CursorFollower() {
 
     function tick() {
       frame = 0;
-
       const isHeading = mode === "h1" || mode === "h2";
-
       const speed = isHeading ? 0.35 : 0.18;
-
       x += (tx - x) * speed;
       y += (ty - y) * speed;
-
       scale += (targetScale - scale) * 0.18;
-
       spotlightScale += (targetSpotlightScale - spotlightScale) * 0.22;
-
       render();
-
       const moving = Math.abs(tx - x) + Math.abs(ty - y) > 0.1;
-
       const scaling =
         Math.abs(targetScale - scale) > 0.001 ||
         Math.abs(targetSpotlightScale - spotlightScale) > 0.001;
-
       if (moving || scaling) {
         frame = requestAnimationFrame(tick);
       }
@@ -296,15 +273,11 @@ export function CursorFollower() {
         hide();
         return;
       }
-
       const heading = target.closest?.("h1, h2, [data-cursor-spotlight]");
-
       const interactive = target.closest?.(
         "a, button, [role='button'], [data-cursor-hover]",
       );
-
       const previousMode = mode;
-
       if (heading) {
         mode = heading.tagName === "H1" ? "h1" : "h2";
       } else if (interactive) {
@@ -312,15 +285,12 @@ export function CursorFollower() {
       } else {
         mode = "normal";
       }
-
       if (!shown) {
         x = tx;
         y = ty;
-
         scale = 1;
         spotlightScale = 0.5;
       }
-
       shown = true;
 
       // H1 - Large inverse spotlight
@@ -332,7 +302,6 @@ export function CursorFollower() {
         r.style.opacity = "0";
         d.style.opacity = "0";
         s.style.opacity = "1";
-
         o.style.animationPlayState = "paused";
       }
 
@@ -344,7 +313,6 @@ export function CursorFollower() {
         r.style.opacity = "0";
         d.style.opacity = "0";
         s.style.opacity = "1";
-
         o.style.animationPlayState = "paused";
       }
 
@@ -352,20 +320,15 @@ export function CursorFollower() {
       else if (mode === "interactive") {
         targetScale = 40 / 24; // 40px
         targetSpotlightScale = 0.4;
-
         r.style.opacity = "1";
         d.style.opacity = "1";
         s.style.opacity = "0";
-
         r.style.borderColor = "var(--cursor-gold, #D7B64B)";
-
         r.style.backgroundColor = "rgba(215, 182, 75, 0.12)";
-
         r.style.boxShadow = `
           0 0 25px rgba(215, 182, 75, 0.35),
           inset 0 0 15px rgba(215, 182, 75, 0.15)
         `;
-
         o.style.animationPlayState = "running";
       }
 
@@ -373,20 +336,15 @@ export function CursorFollower() {
       else {
         targetScale = 1;
         targetSpotlightScale = 0.4;
-
         r.style.opacity = "0.95";
         d.style.opacity = "1";
         s.style.opacity = "0";
-
         r.style.borderColor = "var(--cursor-gold, #D7B64B)";
-
         r.style.backgroundColor = "rgba(215, 182, 75, 0.04)";
-
         r.style.boxShadow = `
           0 0 18px rgba(215, 182, 75, 0.25),
           inset 0 0 8px rgba(215, 182, 75, 0.08)
         `;
-
         o.style.animationPlayState = "running";
       }
 
@@ -396,9 +354,7 @@ export function CursorFollower() {
         x = tx;
         y = ty;
       }
-
       render();
-
       if (!frame) {
         frame = requestAnimationFrame(tick);
       }
@@ -411,10 +367,8 @@ export function CursorFollower() {
         hide();
         return;
       }
-
       tx = e.clientX;
       ty = e.clientY;
-
       updateTarget(e.target);
     }
 
@@ -422,157 +376,68 @@ export function CursorFollower() {
 
     function handleScroll() {
       if (!shown) return;
-
       updateTarget(document.elementFromPoint(tx, ty));
     }
 
     // Event listeners
 
     document.addEventListener("pointermove", move, { passive: true });
-
     document.addEventListener("scroll", handleScroll, {
       passive: true,
       capture: true,
     });
-
     document.documentElement.addEventListener("pointerleave", hide);
-
     document.addEventListener("pointercancel", hide);
-
     window.addEventListener("blur", hide);
-
     mq.addEventListener("change", hide);
-
     document.addEventListener("visibilitychange", hide);
 
     // Cleanup
 
     return () => {
       hide();
-
       document.removeEventListener("pointermove", move);
-
       document.removeEventListener("scroll", handleScroll, true);
-
       document.documentElement.removeEventListener("pointerleave", hide);
-
       document.removeEventListener("pointercancel", hide);
-
       window.removeEventListener("blur", hide);
-
       mq.removeEventListener("change", hide);
-
       document.removeEventListener("visibilitychange", hide);
     };
   }, []);
-
   return (
     <>
       {/* Luxury Golden Cursor Ring */}
-
       <div
         ref={ring}
         aria-hidden="true"
-        className="
-          pointer-events-none
-          fixed left-0 top-0
-          z-[9998]
-          size-[42px]
-          rounded-full
-          border border-luxury-gold
-          opacity-0
-          will-change-transform
-          transition-[opacity,background-color,border-color,box-shadow]
-          duration-200
-          motion-reduce:hidden
-        "
+        className="pointer-events-none fixed left-0 top-0 z-[9998] size-[42px] rounded-full border border-luxury-gold opacity-0 will-change-transform transition-[opacity,background-color,border-color,box-shadow] duration-200 motion-reduce:hidden"
       >
         {/* Rotating Golden Orbit */}
-
         <div
           ref={orbit}
-          className="
-            absolute inset-0
-            animate-[spin_5s_linear_infinite]
-            rounded-full
-          "
-          style={{
-            animationPlayState: "paused",
-          }}
+          className="absolute inset-0 animate-[spin_5s_linear_infinite] rounded-full"
+          style={{ animationPlayState: "paused" }}
         >
           {/* Top Golden Sparkle */}
-
-          <span
-            className="
-              absolute -top-1 left-1/2
-              size-[4px] -translate-x-1/2
-              rounded-full bg-light-gold
-              shadow-[0_0_10px_#EBD58A]
-            "
-          />
-
+          <span className="absolute -top-1 left-1/2 size-[4px] -translate-x-1/2 rounded-full bg-light-gold shadow-[0_0_10px_#EBD58A]" />
           {/* Bottom Golden Sparkle */}
-
-          <span
-            className="
-              absolute -bottom-0.5 left-1/2
-              size-[3px] -translate-x-1/2
-              rounded-full bg-luxury-gold
-              shadow-[0_0_8px_#D7B64B]
-            "
-          />
-
+          <span className="absolute -bottom-0.5 left-1/2 size-[3px] -translate-x-1/2 rounded-full bg-luxury-gold shadow-[0_0_8px_#D7B64B]" />
           {/* Inner Decorative Ring */}
-
-          <span
-            className="
-              absolute inset-[3px]
-              rounded-full
-              border border-dashed
-              border-luxury-gold/40
-            "
-          />
+          <span className="absolute inset-[3px] rounded-full border border-dashed border-luxury-gold/40" />
         </div>
       </div>
-
       {/* Golden Centre Dot */}
-
       <div
         ref={dot}
         aria-hidden="true"
-        className="
-          pointer-events-none
-          fixed left-0 top-0
-          z-[9999]
-          size-[8px]
-          rounded-full
-          bg-light-gold
-          opacity-0
-          shadow-[0_0_8px_#D7B64B,0_0_16px_#EBD58A]
-          transition-opacity duration-150
-          will-change-transform
-          motion-reduce:hidden
-        "
+        className="pointer-events-none fixed left-0 top-0 z-[9999] size-[8px] rounded-full bg-light-gold opacity-0 shadow-[0_0_8px_#D7B64B,0_0_16px_#EBD58A] transition-opacity duration-150 will-change-transform motion-reduce:hidden"
       />
-
       {/* H1 / H2 Inverse Spotlight */}
-
       <div
         ref={spotlight}
         aria-hidden="true"
-        className="
-          pointer-events-none
-          fixed left-0 top-0
-          z-[9999]
-          size-[66px]
-          rounded-full
-          bg-white
-          opacity-0
-          mix-blend-difference
-          transition-opacity duration-150
-          will-change-transform
-          motion-reduce:hidden
-        "
+        className="pointer-events-none fixed left-0 top-0 z-[9999] size-[66px] rounded-full bg-white opacity-0 mix-blend-difference transition-opacity duration-150 will-change-transform motion-reduce:hidden"
       />
     </>
   );

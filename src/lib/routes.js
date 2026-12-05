@@ -4,7 +4,6 @@ export const legacyRoutes = {
   "/proposals": "/occasions/proposals",
   "/kids": "/occasions/kids",
   "/bride-to-be": "/occasions/bride-to-be",
-
   "/Terms": "/terms",
   "/Reviews": "/reviews",
   "/Faqs": "/faqs",

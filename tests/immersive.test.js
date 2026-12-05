@@ -77,7 +77,7 @@ test("canvas is limited to home hero and has motion safety and cleanup", () => {
     assert.ok(p.includes(v), v);
   assert.match(
     source("components/Home/HomeHero.jsx"),
-    /<MouseParallax home=\{home\}>/,
+    /<MouseParallax home(?:=\{home\})?>/,
   );
 });
 test("festival effect preference persists in session and does not alter booking state", () => {

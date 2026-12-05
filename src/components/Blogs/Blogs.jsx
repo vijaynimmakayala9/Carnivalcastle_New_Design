@@ -6,11 +6,13 @@ import { FestivalBadge } from "@/components/Global/FestivalExperience";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { blogs } from "@/data/blogs";
-
 function MediaCard({ title, description, image, href }) {
   return (
     <TiltCard>
-      <article className="royal-editorial flex h-full flex-col overflow-hidden rounded-2xl border border-default-border bg-brand-white">
+      <article
+        data-scroll-reveal="up"
+        className="royal-editorial flex h-full flex-col overflow-hidden rounded-2xl border border-default-border bg-brand-white"
+      >
         <div className="relative aspect-[16/9] overflow-hidden bg-light-lavender">
           {image ? (
             <Image
@@ -27,7 +29,7 @@ function MediaCard({ title, description, image, href }) {
           )}
         </div>
         <FestivalStripe />
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-1 flex-col p-3">
           <FestivalBadge className="mb-3 self-start" />
           <h3 className="font-serif text-2xl font-bold">{title}</h3>
           {description && (
@@ -48,18 +50,17 @@ function MediaCard({ title, description, image, href }) {
     </TiltCard>
   );
 }
-
 export default function Blogs() {
   const title = "Celebration Blogs";
   let content;
   content = (
     <>
-      <p className="mb-5 text-secondary-text">
+      <p className="mb-3 text-secondary-text">
         Article bodies from the old project reference a different brand and are
         not republished here. These legacy links are retained as
         unavailable-content notices.
       </p>
-      <div className={"grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
+      <div className={"grid gap-3 sm:grid-cols-2 lg:grid-cols-3"}>
         {blogs.map((b) => (
           <MediaCard key={b.slug} title={b.title} href={"/blogs/" + b.slug} />
         ))}
@@ -70,7 +71,9 @@ export default function Blogs() {
     <>
       <RoyalPageHero title={title} />
       <section
-        className={"mx-auto w-full max-w-7xl px-5 sm:px-8" + " py-6 md:py-9"}
+        className={
+          "mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8" + " py-4 md:py-9"
+        }
       >
         {content}
       </section>

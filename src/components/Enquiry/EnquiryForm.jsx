@@ -1,13 +1,12 @@
 "use client";
 import { useState } from "react";
 import { FestivalBookingAccent } from "@/components/Global/FestivalExperience";
-
 export default function EnquiryForm() {
   const [sent, setSent] = useState(false);
   return (
     <form
       className={
-        "royal-enquiry rounded-2xl border border-default-border bg-brand-white p-5 shadow-sm" +
+        "royal-enquiry rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm" +
         " max-w-3xl space-y-4"
       }
       onSubmit={(e) => {

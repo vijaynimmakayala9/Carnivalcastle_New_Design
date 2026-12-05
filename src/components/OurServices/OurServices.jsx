@@ -25,7 +25,6 @@ import {
 } from "@/components/Global/FestivalExperience";
 import { site, locations, occasions } from "@/data/site";
 import { serviceItems, serviceFAQs } from "./servicesData";
-
 const icons = {
   screening: Film,
   photography: Camera,
@@ -42,16 +41,15 @@ const cardColors = {
   cakes: "from-[#672b51] to-[#b2677f]",
   bouquets: "from-[#37344d] to-[#5d6c5c]",
 };
-
 export default function OurServices() {
   return (
     <>
       <MouseParallax>
-        <div className="mx-auto grid max-w-7xl items-center gap-5 px-5 py-7 sm:px-8 md:py-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="mx-auto grid max-w-7xl items-center gap-3 px-5 py-4 sm:px-8 md:py-5 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <nav
               aria-label="Breadcrumb"
-              className="mb-6 flex flex-wrap items-center gap-2 text-sm text-light-lavender"
+              className="mb-4 flex flex-wrap items-center gap-2 text-sm text-light-lavender"
             >
               <Link
                 href="/"
@@ -76,12 +74,12 @@ export default function OurServices() {
               Private theatre &amp; celebration{" "}
               <span className="text-light-gold">services in Hyderabad</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-light-lavender sm:text-lg">
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-light-lavender sm:text-lg">
               From a private screening to photography, delicious refreshments
               and personalised celebrations, discover the services that can
               bring your special moments together.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href="/enquiry"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-luxury-gold px-5 py-3 font-bold text-deep-purple hover:bg-light-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-gold"
@@ -96,7 +94,7 @@ export default function OurServices() {
                 Explore services <ChevronDown size={18} aria-hidden="true" />
               </a>
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-light-lavender">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-light-lavender">
               <span className="inline-flex items-center gap-2">
                 <MapPin
                   size={16}
@@ -135,7 +133,6 @@ export default function OurServices() {
           </div>
         </div>
       </MouseParallax>
-
       <FestivalSection>
         <div
           id="service-list"
@@ -144,7 +141,10 @@ export default function OurServices() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-royal-purple">
             Discover our offerings
           </p>
-          <h2 className="mt-3 flex items-center gap-3 font-serif text-3xl font-bold text-deep-purple sm:text-4xl">
+          <h2
+            data-scroll-reveal="up"
+            className="mt-3 flex items-center gap-3 font-serif text-3xl font-bold text-deep-purple sm:text-4xl"
+          >
             <FestivalAccent /> Everything for your celebration
           </h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-secondary-text">
@@ -154,7 +154,7 @@ export default function OurServices() {
           </p>
           <nav
             aria-label="Jump to a service"
-            className="mt-6 flex flex-wrap gap-2"
+            className="mt-4 flex flex-wrap gap-2"
           >
             {serviceItems.map((item) => (
               <a
@@ -166,11 +166,12 @@ export default function OurServices() {
               </a>
             ))}
           </nav>
-          <div className="mt-8 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {serviceItems.map((item, index) => {
               const Icon = icons[item.id];
               return (
                 <article
+                  data-scroll-reveal="up"
                   key={item.id}
                   id={item.id}
                   aria-labelledby={`${item.id}-title`}
@@ -210,7 +211,7 @@ export default function OurServices() {
                       {item.category}
                     </p>
                   </div>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex flex-1 flex-col p-3 sm:p-4">
                     <h3
                       id={`${item.id}-title`}
                       className="font-serif text-2xl font-bold text-deep-purple"
@@ -246,9 +247,8 @@ export default function OurServices() {
           </div>
         </div>
       </FestivalSection>
-
       <FestivalSection alternate>
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-4 px-5 sm:px-8 lg:grid-cols-2">
           <div className="royal-feature-frame relative aspect-[4/3] overflow-hidden rounded-3xl border border-default-border shadow-lg">
             <Image
               src="/images/m1.webp"
@@ -262,7 +262,10 @@ export default function OurServices() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-royal-purple">
               Every occasion deserves its moment
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-bold text-deep-purple sm:text-4xl">
+            <h2
+              data-scroll-reveal="up"
+              className="mt-3 font-serif text-3xl font-bold text-deep-purple sm:text-4xl"
+            >
               One private space, many ways to celebrate
             </h2>
             <p className="mt-4 leading-relaxed text-secondary-text">
@@ -270,7 +273,7 @@ export default function OurServices() {
               matter most to you, from a cake-cutting moment to a private
               screening or photography arrangements.
             </p>
-            <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {occasions.map((occasion) => (
                 <Link
                   key={occasion.slug}
@@ -284,20 +287,22 @@ export default function OurServices() {
             </div>
             <Link
               href="/packages"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-royal-purple px-5 py-3 font-bold text-white-text hover:bg-deep-purple focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-royal-purple px-5 py-3 font-bold text-white-text hover:bg-deep-purple focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple"
             >
               Explore packages <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </FestivalSection>
-
       <FestivalSection>
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="font-serif text-3xl font-bold text-deep-purple sm:text-4xl">
+          <h2
+            data-scroll-reveal="up"
+            className="font-serif text-3xl font-bold text-deep-purple sm:text-4xl"
+          >
             Plan your experience in three steps
           </h2>
-          <ol className="mt-7 grid gap-4 md:grid-cols-3">
+          <ol className="mt-4 grid gap-4 md:grid-cols-3">
             {[
               [
                 "01",
@@ -320,7 +325,7 @@ export default function OurServices() {
             ].map(([number, title, description, Icon]) => (
               <li
                 key={number}
-                className="rounded-2xl border border-default-border bg-brand-white p-5"
+                className="rounded-2xl border border-default-border bg-brand-white p-3"
               >
                 <div className="flex items-center justify-between">
                   <span className="grid size-11 place-items-center rounded-xl bg-royal-purple text-light-gold">
@@ -339,14 +344,17 @@ export default function OurServices() {
               </li>
             ))}
           </ol>
-          <div className="mt-10 rounded-3xl border border-default-border bg-light-lavender p-5 sm:p-8">
-            <h2 className="font-serif text-2xl font-bold text-deep-purple sm:text-3xl">
+          <div className="mt-5 rounded-3xl border border-default-border bg-light-lavender p-3 sm:p-4">
+            <h2
+              data-scroll-reveal="up"
+              className="font-serif text-2xl font-bold text-deep-purple sm:text-3xl"
+            >
               Explore our Hyderabad locations
             </h2>
             <p className="mt-2 text-secondary-text">
               Choose a convenient branch and confirm your preferred services.
             </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
               {locations.map((location) => (
                 <a
                   key={location.name}
@@ -371,23 +379,25 @@ export default function OurServices() {
             </div>
             <Link
               href="/locations"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-royal-purple underline underline-offset-4"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-royal-purple underline underline-offset-4"
             >
               View theatre locations <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </FestivalSection>
-
       <FestivalSection alternate>
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-royal-purple">
             Helpful information
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-bold text-deep-purple sm:text-4xl">
+          <h2
+            data-scroll-reveal="up"
+            className="mt-3 font-serif text-3xl font-bold text-deep-purple sm:text-4xl"
+          >
             Frequently asked questions
           </h2>
-          <div className="mt-6 space-y-3">
+          <div className="mt-4 space-y-3">
             {serviceFAQs.map((faq) => (
               <details
                 key={faq.question}
@@ -409,7 +419,7 @@ export default function OurServices() {
           </div>
           <Link
             href="/faqs"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 font-bold text-royal-purple underline underline-offset-4"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-royal-purple underline underline-offset-4"
           >
             See more FAQs <ArrowRight size={17} aria-hidden="true" />
           </Link>
@@ -417,9 +427,9 @@ export default function OurServices() {
       </FestivalSection>
       <section
         aria-labelledby="services-cta"
-        className="bg-deep-purple px-5 py-12 text-white-text sm:px-8 md:py-16"
+        className="bg-deep-purple px-5 py-6 text-white-text sm:px-8 md:py-8"
       >
-        <div className="mx-auto max-w-4xl text-center">
+        <div data-scroll-reveal="up" className="mx-auto max-w-4xl text-center">
           <Sparkles
             className="mx-auto mb-4 text-light-gold"
             size={30}
@@ -435,7 +445,7 @@ export default function OurServices() {
             Let us know your preferred date, location and services so we can
             help you plan your special occasion.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
             <Link
               href="/enquiry"
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-luxury-gold px-5 py-3 font-bold text-deep-purple hover:bg-light-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-gold"
