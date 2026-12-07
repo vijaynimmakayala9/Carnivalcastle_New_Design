@@ -124,7 +124,10 @@ function TicketButton({ onClick, className = "" }) {
       className={`cc-ticket inline-flex min-h-12 shrink-0 items-center gap-3 bg-luxury-gold px-5 font-bold text-deep-purple transition-colors hover:bg-light-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-gold ${className}`}
     >
       <Ticket size={20} />
-      <span aria-hidden="true" className="h-6 border-l-2 border-dashed border-deep-purple/50" />
+      <span
+        aria-hidden="true"
+        className="h-6 border-l-2 border-dashed border-deep-purple/50"
+      />
       <span className="text-sm">Book Now</span>
     </Link>
   );
@@ -254,14 +257,15 @@ export default function Header() {
     <Link
       href="/"
       aria-label="Carnival Castle home"
-      className={`relative z-10 grid shrink-0 place-items-center rounded-full bg-brand-white shadow-[0_10px_28px_rgba(0,0,0,0.35)] ring-4 ring-luxury-gold ring-offset-2 ring-offset-[var(--nav-dark)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-gold motion-reduce:transition-none ${size}`}
+      className={`relative z-10 grid shrink-0 place-items-center overflow-hidden rounded-full bg-brand-white shadow-[0_10px_28px_rgba(0,0,0,0.35)] ring-4 ring-luxury-gold ring-offset-2 ring-offset-[var(--nav-dark)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-gold motion-reduce:transition-none ${size}`}
     >
       <Image
         src="/images/logo.webp"
-        width={imgSize}
-        height={imgSize}
-        alt=""
-        className="size-[78%] object-contain"
+        fill
+        alt="Carnival Castle"
+        sizes="(max-width: 768px) 68px, 132px"
+        className="object-cover scale-[1.08]"
+        priority
       />
     </Link>
   );
@@ -334,7 +338,8 @@ export default function Header() {
                   href={`tel:${site.phone}`}
                   className="inline-flex items-center gap-1.5 hover:text-light-gold focus-visible:outline-2 focus-visible:outline-light-gold"
                 >
-                  <Phone size={14} className="text-luxury-gold" /> +91 83414 28342
+                  <Phone size={14} className="text-luxury-gold" /> +91 83414
+                  28342
                 </a>
                 <a
                   href={site.whatsapp}
@@ -344,7 +349,10 @@ export default function Header() {
                 >
                   <FaWhatsapp size={14} className="text-luxury-gold" /> WhatsApp
                 </a>
-                <span aria-hidden="true" className="h-4 border-l border-white-text/25" />
+                <span
+                  aria-hidden="true"
+                  className="h-4 border-l border-white-text/25"
+                />
                 {socialLinks.map(([label, href, Icon]) => (
                   <a
                     key={label}
@@ -357,7 +365,10 @@ export default function Header() {
                     <Icon size={15} />
                   </a>
                 ))}
-                <span aria-hidden="true" className="h-4 border-l border-white-text/25" />
+                <span
+                  aria-hidden="true"
+                  className="h-4 border-l border-white-text/25"
+                />
                 {festivalConfig.allowPreview && (
                   <button
                     type="button"
@@ -442,7 +453,10 @@ export default function Header() {
                           aria-current={isActive(href) ? "page" : undefined}
                           className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-light-gold ${isActive(href) ? "bg-white-text/15 text-light-gold" : "hover:bg-white-text/10"}`}
                         >
-                          <Icon size={17} className="shrink-0 text-luxury-gold" />
+                          <Icon
+                            size={17}
+                            className="shrink-0 text-luxury-gold"
+                          />
                           {label}
                         </Link>
                       ))}
@@ -459,7 +473,10 @@ export default function Header() {
                           aria-current={isActive(href) ? "page" : undefined}
                           className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-light-gold ${isActive(href) ? "bg-white-text/15 text-light-gold" : "hover:bg-white-text/10"}`}
                         >
-                          <Icon size={17} className="shrink-0 text-luxury-gold" />
+                          <Icon
+                            size={17}
+                            className="shrink-0 text-luxury-gold"
+                          />
                           {label}
                         </Link>
                       ))}
@@ -467,7 +484,10 @@ export default function Header() {
                   </div>
                 </div>
               </div>
-              <TicketButton onClick={() => setMoreOpen(false)} className="ml-auto" />
+              <TicketButton
+                onClick={() => setMoreOpen(false)}
+                className="ml-auto"
+              />
             </div>
           </nav>
 
@@ -510,7 +530,10 @@ export default function Header() {
             </div>
           </div>
 
-          <div aria-hidden="true" className="mt-2 h-[3px] bg-linear-to-r from-luxury-gold via-light-gold to-luxury-gold xl:mt-1" />
+          <div
+            aria-hidden="true"
+            className="mt-2 h-[3px] bg-linear-to-r from-luxury-gold via-light-gold to-luxury-gold xl:mt-1"
+          />
         </div>
         <FestivalStripe />
       </header>
@@ -521,7 +544,10 @@ export default function Header() {
         style={navigationColors}
         className="fixed inset-x-0 bottom-0 z-40 bg-royal-purple bg-linear-to-t from-[var(--nav-dark)] to-[var(--nav-mid)] pb-[env(safe-area-inset-bottom)] text-white-text shadow-[0_-10px_30px_rgba(0,0,0,0.3)] xl:hidden"
       >
-        <div aria-hidden="true" className="h-[3px] bg-linear-to-r from-luxury-gold via-light-gold to-luxury-gold" />
+        <div
+          aria-hidden="true"
+          className="h-[3px] bg-linear-to-r from-luxury-gold via-light-gold to-luxury-gold"
+        />
         <div className="mx-auto grid h-[66px] max-w-xl grid-cols-5 items-center">
           {bottomLinks.map(([label, href, Icon]) => {
             const book = href === "/booknow";
@@ -622,11 +648,17 @@ export default function Header() {
                   className="cc-rise mt-8 flex items-start gap-3 font-serif text-2xl leading-snug text-light-gold sm:text-3xl"
                   style={{ "--i": 0 }}
                 >
-                  <FestivalIcon motif={theme.motif} className="mt-1 size-7 shrink-0" />
+                  <FestivalIcon
+                    motif={theme.motif}
+                    className="mt-1 size-7 shrink-0"
+                  />
                   {theme.message}
                 </p>
                 <div className="cc-rise mt-6" style={{ "--i": 1 }}>
-                  <TicketButton onClick={closePanel} className="w-full justify-center sm:w-auto" />
+                  <TicketButton
+                    onClick={closePanel}
+                    className="w-full justify-center sm:w-auto"
+                  />
                 </div>
                 <nav aria-label="Sidebar navigation" className="mt-8">
                   <div className="grid gap-x-12 md:grid-cols-2">
@@ -700,12 +732,18 @@ export default function Header() {
               </>
             ) : (
               <div className="mt-8">
-                <p className="cc-rise font-serif text-2xl text-light-gold sm:text-3xl" style={{ "--i": 0 }}>
+                <p
+                  className="cc-rise font-serif text-2xl text-light-gold sm:text-3xl"
+                  style={{ "--i": 0 }}
+                >
                   Choose a celebration atmosphere for the entire website.
                 </p>
                 <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-white-text/20 bg-white-text/10 p-3">
                   <div className="flex items-center gap-3">
-                    <SlidersHorizontal size={22} className="shrink-0 text-luxury-gold" />
+                    <SlidersHorizontal
+                      size={22}
+                      className="shrink-0 text-luxury-gold"
+                    />
                     <div>
                       <p className="text-sm font-bold">Animated effects</p>
                       <p className="text-xs text-white-text/70">
@@ -743,13 +781,18 @@ export default function Header() {
                           Follow the configured festival calendar
                         </span>
                       </span>
-                      {preview === "auto" && <Check size={20} className="text-luxury-gold" />}
+                      {preview === "auto" && (
+                        <Check size={20} className="text-luxury-gold" />
+                      )}
                     </button>
                     <div className="mb-3 mt-6 flex items-center justify-between gap-2">
                       <h3 className="text-sm font-bold text-light-gold">
                         Choose your atmosphere
                       </h3>
-                      <span aria-live="polite" className="text-xs text-white-text/70">
+                      <span
+                        aria-live="polite"
+                        className="text-xs text-white-text/70"
+                      >
                         Active: {theme.label}
                       </span>
                     </div>
@@ -772,7 +815,10 @@ export default function Header() {
                               motif={item.motif}
                               className="relative size-14 text-white-text"
                             />
-                            <span aria-hidden="true" className="absolute bottom-2 left-2 flex gap-1">
+                            <span
+                              aria-hidden="true"
+                              className="absolute bottom-2 left-2 flex gap-1"
+                            >
                               {item.previewAccents.map((accent) => (
                                 <span
                                   key={accent}
