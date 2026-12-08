@@ -1,7 +1,13 @@
-import { site } from "@/data/site";
+import { site } from "../data/site.js";
+
 export default function robots() {
+  const baseUrl = site.url.replace(/\/+$/, "");
+
   return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: site.url + "/sitemap.xml",
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

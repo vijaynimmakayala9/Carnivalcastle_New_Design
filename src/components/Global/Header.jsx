@@ -624,12 +624,12 @@ export default function Header() {
                     className="size-10 object-contain"
                   />
                 </span>
-                <h2
+                <p
                   id="navigation-drawer-title"
                   className="font-serif text-xl font-bold leading-tight sm:text-2xl"
                 >
                   {panel === "menu" ? "Carnival Castle" : "Festival themes"}
-                </h2>
+                </p>
               </div>
               <button
                 ref={closeRef}
@@ -786,9 +786,9 @@ export default function Header() {
                       )}
                     </button>
                     <div className="mb-3 mt-6 flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-bold text-light-gold">
+                      <p className="text-sm font-bold text-light-gold">
                         Choose your atmosphere
-                      </h3>
+                      </p>
                       <span
                         aria-live="polite"
                         className="text-xs text-white-text/70"

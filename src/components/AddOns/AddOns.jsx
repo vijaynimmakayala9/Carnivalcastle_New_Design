@@ -1,195 +1,335 @@
 "use client";
-import LogoLoader from "@/components/Global/LogoLoader";
-import RoyalBookingProgress from "@/components/Global/RoyalBookingProgress";
-import { demo } from "@/data/site";
-import { money } from "@/lib/booking";
-import { Minus } from "lucide-react";
-import { Plus } from "lucide-react";
-import { totals } from "@/lib/booking";
-import { FestivalAccent } from "@/components/Global/FestivalExperience";
-import { useBooking } from "@/context/BookingContext";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { useEffect } from "react";
-import { packages } from "@/data/packages";
-import { theaters } from "@/data/site";
-import { validate } from "@/lib/booking";
-import { FestivalBookingAccent } from "@/components/Global/FestivalExperience";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-const flows = {
-  basic: [
-    ["/booknow", "Venue"],
-    ["/bookingdetails", "Theatre & slot"],
-    ["/occassions", "Occasion"],
-    ["/basicplan", "Package"],
-    ["/cakescomponent", "Cake"],
-    ["/food", "Food"],
-    ["/addonscomponent", "Add-ons"],
-    ["/bookingsummary", "Summary"],
-    ["/checkout", "Checkout"],
-  ],
-  combo: [
-    ["/comboform", "Venue & theatre"],
-    ["/combooccassions", "Occasion"],
-    ["/comboplans", "Package"],
-    ["/combobooking", "Add-ons"],
-    ["/bookingsummary", "Summary"],
-    ["/checkout", "Checkout"],
-  ],
+import { useEffect } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Cake,
+  Camera,
+  Check,
+  Coffee,
+  Flower2,
+  Gift,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Sparkles,
+  Ticket,
+  Utensils,
+  Info,
+} from "lucide-react";
+import LogoLoader from "@/components/Global/LogoLoader";
+import {
+  FestivalBookingAccent,
+  FestivalAccent,
+} from "@/components/Global/FestivalExperience";
+import { useBooking } from "@/context/BookingContext";
+import { demo, theaters } from "@/data/site";
+import { money, totals } from "@/lib/booking";
+
+const categories = [
+  {
+    id: "cake",
+    title: "Celebration cakes",
+    subtitle: "A sweet finishing touch",
+    icon: Cake,
+    colors: "from-[#672B51] to-[#A65C83]",
+  },
+  {
+    id: "food",
+    title: "Food & beverages",
+    subtitle: "Enjoy something delicious",
+    icon: Utensils,
+    colors: "from-[#543022] to-[#966446]",
+  },
+  {
+    id: "addon",
+    title: "Celebration add-ons",
+    subtitle: "Make your moment extra special",
+    icon: Gift,
+    colors: "from-[#26083F] to-[#510A68]",
+  },
+];
+const productIcons = {
+  cake: Cake,
+  "custom-cake": Cake,
+  food: Utensils,
+  beverage: Coffee,
+  bouquet: Flower2,
+  photo: Camera,
+  fog: Sparkles,
 };
-function Extras({ groups, state, dispatch }) {
+const buttonBase =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple";
+
+function ExtraCard({ item, category, state, dispatch }) {
+  const Icon = productIcons[item.id] || category.icon;
+  const quantity = state.extras[item.id] || 0;
+  const selected = quantity > 0;
+  const change = (delta) =>
+    dispatch({
+      type: "extra",
+      id: item.id,
+      quantity: Math.max(0, Math.min(10, quantity + delta)),
+    });
   return (
-    <div className="space-y-4">
-      {demo.extras
-        .filter((e) => groups.includes(e.group))
-        .map((e) => (
-          <div
-            key={e.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-default-border p-4"
-          >
-            <div>
-              <p className="font-bold">{e.name}</p>
-              <p className="text-sm text-secondary-text">
-                Demo price {money(e.price)}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
+    <article
+      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-brand-white shadow-sm transition-shadow hover:shadow-md ${selected ? "border-luxury-gold ring-1 ring-luxury-gold/50" : "border-default-border"}`}
+    >
+      <div
+        className={`relative isolate grid h-24 place-items-center overflow-hidden bg-linear-to-br text-light-gold sm:h-28 ${category.colors}`}
+      >
+        <span
+          aria-hidden="true"
+          className="absolute size-32 rounded-full border border-light-gold/15"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute size-24 rounded-full border border-light-gold/25"
+        />
+        <span className="grid size-16 place-items-center rounded-full border border-light-gold/50 bg-white/10 shadow-lg">
+          <Icon size={32} strokeWidth={1.4} aria-hidden="true" />
+        </span>
+        {selected && (
+          <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-light-gold px-2 py-1 text-[10px] font-bold text-deep-purple">
+            <Check size={12} /> Selected
+          </span>
+        )}
+        <Sparkles
+          aria-hidden="true"
+          size={15}
+          className="absolute bottom-3 right-4 text-light-gold/60"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-3">
+        <h3 className="font-serif text-base font-bold leading-snug text-deep-purple sm:text-lg">
+          {item.name}
+        </h3>
+        <p className="flex flex-wrap items-baseline gap-1">
+          <span className="text-lg font-extrabold text-royal-purple">
+            {money(item.price)}
+          </span>
+          <span className="text-[11px] text-secondary-text">/ unit · demo</span>
+        </p>
+        <div className="mt-auto pt-1">
+          {selected ? (
+            <div className="grid grid-cols-[44px_minmax(0,1fr)_44px] items-center overflow-hidden rounded-xl border border-royal-purple/25 bg-light-lavender">
               <button
-                aria-label={"Remove " + e.name}
                 type="button"
-                disabled={!state.extras[e.id]}
-                className="rounded-lg border border-secondary-text/50 p-2 disabled:opacity-40"
-                onClick={() =>
-                  dispatch({
-                    type: "extra",
-                    id: e.id,
-                    quantity: (state.extras[e.id] || 0) - 1,
-                  })
-                }
+                aria-label={`Remove one ${item.name}`}
+                onClick={() => change(-1)}
+                className="grid min-h-11 place-items-center text-royal-purple hover:bg-royal-purple hover:text-white-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-royal-purple"
               >
                 <Minus size={18} />
               </button>
               <span
                 aria-live="polite"
-                className="min-w-5 text-center tabular-nums"
+                aria-atomic="true"
+                className="text-center font-bold tabular-nums text-deep-purple"
               >
-                {state.extras[e.id] || 0}
+                <span className="sr-only">{item.name} quantity: </span>
+                {quantity}
               </span>
               <button
-                aria-label={"Add " + e.name}
                 type="button"
-                disabled={(state.extras[e.id] || 0) >= 10}
-                className="rounded-lg border border-secondary-text/50 p-2 disabled:opacity-40"
-                onClick={() =>
-                  dispatch({
-                    type: "extra",
-                    id: e.id,
-                    quantity: (state.extras[e.id] || 0) + 1,
-                  })
-                }
+                aria-label={`Add one ${item.name}`}
+                disabled={quantity >= 10}
+                onClick={() => change(1)}
+                className="grid min-h-11 place-items-center text-royal-purple hover:bg-royal-purple hover:text-white-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-royal-purple disabled:opacity-40"
               >
                 <Plus size={18} />
               </button>
             </div>
-          </div>
-        ))}
+          ) : (
+            <button
+              type="button"
+              aria-label={`Add ${item.name}`}
+              onClick={() => change(1)}
+              className={`${buttonBase} w-full border border-luxury-gold bg-light-lavender text-royal-purple hover:bg-luxury-gold hover:text-deep-purple`}
+            >
+              <Plus size={17} /> Add
+            </button>
+          )}
+        </div>
+        {selected && (
+          <p className="text-right text-xs font-semibold text-royal-purple">
+            Subtotal: {money(item.price * quantity)}
+          </p>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Extras({ state, dispatch }) {
+  return (
+    <div className="min-w-0 space-y-4">
+      {categories.map((category, index) => {
+        const items = demo.extras.filter((item) => item.group === category.id);
+        if (!items.length) return null;
+        const Icon = category.icon;
+        const count = items.reduce(
+          (sum, item) => sum + (state.extras[item.id] || 0),
+          0,
+        );
+        return (
+          <section
+            key={category.id}
+            id={`extras-${category.id}`}
+            aria-labelledby={`extras-title-${category.id}`}
+            className="scroll-mt-40 rounded-2xl border border-default-border bg-brand-white p-3 sm:p-4"
+          >
+            <div className="mb-3 flex items-center gap-3">
+              <span
+                className={`grid size-12 shrink-0 place-items-center rounded-xl bg-linear-to-br text-light-gold ${category.colors}`}
+              >
+                <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-royal-purple">
+                  Collection 0{index + 1}
+                </p>
+                <h2
+                  id={`extras-title-${category.id}`}
+                  className="font-serif text-xl font-bold leading-tight text-deep-purple sm:text-2xl"
+                >
+                  {category.title}
+                </h2>
+                <p className="mt-0.5 text-xs text-secondary-text">
+                  {category.subtitle}
+                </p>
+              </div>
+              {count > 0 && (
+                <span className="shrink-0 rounded-full bg-light-lavender px-2 py-1 text-xs font-bold text-royal-purple">
+                  {count} selected
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 xl:grid-cols-3">
+              {items.map((item) => (
+                <ExtraCard
+                  key={item.id}
+                  item={item}
+                  category={category}
+                  state={state}
+                  dispatch={dispatch}
+                />
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }
-function Price({ state }) {
+
+function Price({ state, selected, count }) {
   const t = totals(state);
+  const rows = [
+    ["Theatre", t.base],
+    ["Package", t.plan],
+    ["Extra guests", t.guests],
+    ["Add-ons", t.extras],
+    ["Discount", -t.discount],
+  ];
   return (
     <aside
-      className={
-        "royal-booking-panel rounded-2xl border border-default-border bg-brand-white p-4 sm:p-3 shadow-sm" +
-        " royal-summary h-fit lg:sticky lg:top-32"
-      }
+      aria-labelledby="estimate-title"
+      className="h-fit min-w-0 overflow-hidden rounded-3xl border border-luxury-gold/40 bg-brand-white shadow-lg lg:sticky lg:top-36"
     >
-      <h2 className="flex items-center justify-between gap-2 font-serif text-2xl font-bold">
-        Demo estimate
-        <FestivalAccent />
-      </h2>
-      <dl className="mt-4 space-y-3 text-sm">
-        {[
-          ["Theatre", t.base],
-          ["Package", t.plan],
-          ["Extra guests", t.guests],
-          ["Add-ons", t.extras],
-          ["Discount", -t.discount],
-        ].map(([l, v]) => (
-          <div key={l} className="flex justify-between gap-3">
-            <dt>{l}</dt>
-            <dd>{money(v)}</dd>
+      <div className="relative isolate overflow-hidden bg-linear-to-br from-[#510A68] to-[#26083F] p-4 text-white-text">
+        <div
+          aria-hidden="true"
+          className="absolute -right-10 -top-12 -z-10 size-44 rounded-full border border-light-gold/20"
+        />
+        <p className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-widest text-light-gold">
+          <Ticket size={18} /> Booking preview <FestivalAccent />
+        </p>
+        <h2 id="estimate-title" className="mt-2 font-serif text-2xl font-bold">
+          Your celebration
+        </h2>
+        <p className="mt-1 text-xs text-white/75">
+          {count} extra {count === 1 ? "item" : "items"} selected
+        </p>
+      </div>
+      <div className="p-4">
+        <h3 className="mb-2 text-sm font-bold text-deep-purple">
+          Selected extras
+        </h3>
+        {selected.length ? (
+          <ul className="space-y-2 border-b border-default-border pb-3">
+            {selected.map((item) => (
+              <li
+                key={item.id}
+                className="flex items-start justify-between gap-2 text-xs"
+              >
+                <span className="min-w-0 text-secondary-text">
+                  {item.name}{" "}
+                  <span className="font-semibold text-royal-purple">
+                    × {state.extras[item.id]}
+                  </span>
+                </span>
+                <span className="shrink-0 font-bold tabular-nums text-deep-purple">
+                  {money(item.price * state.extras[item.id])}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="rounded-xl border border-dashed border-default-border bg-light-lavender/40 p-3 text-center text-xs text-secondary-text">
+            <ShoppingBag size={24} className="mx-auto mb-2 text-royal-purple" />
+            No extras selected yet.
           </div>
-        ))}
-        <div className="flex justify-between border-t border-default-border pt-4 text-lg font-bold">
-          <dt>Total</dt>
-          <dd>{money(t.total)}</dd>
+        )}
+        <dl className="mt-3 space-y-2.5 text-sm">
+          {rows.map(([label, value]) => (
+            <div
+              key={label}
+              className={`flex justify-between gap-2 ${label === "Add-ons" ? "font-bold text-royal-purple" : "text-secondary-text"}`}
+            >
+              <dt>{label}</dt>
+              <dd className="shrink-0 tabular-nums font-semibold">
+                {money(value)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-3 rounded-xl border border-luxury-gold/40 bg-light-lavender p-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-bold text-deep-purple">Demo estimate</p>
+            <p
+              aria-live="polite"
+              className="text-xl font-extrabold tabular-nums text-royal-purple"
+            >
+              {money(t.total)}
+            </p>
+          </div>
+          <p className="mt-1 text-[11px] text-secondary-text">
+            Includes theatre and selected package.
+          </p>
         </div>
-      </dl>
-      <p className="mt-4 text-xs leading-relaxed text-secondary-text">
-        Illustrative prices only. Not an actual offer or reservation.
-      </p>
+        <Link
+          href="/booknow"
+          className={`${buttonBase} mt-3 w-full bg-linear-to-r from-[#D7B64B] via-[#F5E4A5] to-[#D7B64B] text-deep-purple hover:shadow-md`}
+        >
+          Start booking <ArrowRight size={18} />
+        </Link>
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-secondary-text">
+          Illustrative prices only. Not an actual offer or reservation.
+        </p>
+      </div>
     </aside>
   );
 }
+
 export default function AddOns({ selectedTheatre } = {}) {
-  const stage = "addons";
   const { state, dispatch, ready } = useBooking();
-  const router = useRouter();
-  const [error, setError] = useState("");
-  const [outcome, setOutcome] = useState("success");
-  const [busy, setBusy] = useState(false);
-  const combo =
-    stage.startsWith("combo") ||
-    (![
-      "booknow",
-      "bookingdetails",
-      "occassions",
-      "basicplan",
-      "cakescomponent",
-      "food",
-      "addonscomponent",
-      "addons",
-    ].includes(stage) &&
-      state.mode === "combo");
-  const flow = flows[combo ? "combo" : "basic"];
-  const path = "/" + stage;
-  const idx = flow.findIndex(([p]) => p === path);
-  const title =
-    stage === "booknow"
-      ? "Choose your venue"
-      : stage === "bookingdetails"
-        ? "Choose your theatre & slot"
-        : stage === "comboform"
-          ? "Combo booking · venue & theatre"
-          : stage === "combobooking"
-            ? "Personalise your combo"
-            : stage === "addons"
-              ? "Cakes & celebration extras"
-              : flow[idx]?.[1] || "Booking preview";
   useEffect(() => {
     if (!ready) return;
     const params = new URLSearchParams(window.location.search);
     const requestedPlan = params.get("plan");
     const selected = params.get("theatre") || selectedTheatre;
     const values = {};
-    if (
-      [
-        "booknow",
-        "bookingdetails",
-        "occassions",
-        "basicplan",
-        "cakescomponent",
-        "food",
-        "addonscomponent",
-      ].includes(stage) &&
-      state.mode !== "basic"
-    )
-      values.mode = "basic";
-    if (stage.startsWith("combo") && state.mode !== "combo")
-      values.mode = "combo";
     if (
       requestedPlan &&
       Object.hasOwn(demo.packages, requestedPlan) &&
@@ -203,127 +343,91 @@ export default function AddOns({ selectedTheatre } = {}) {
     )
       values.theatre = selected;
     if (Object.keys(values).length) dispatch({ type: "patch", value: values });
-  }, [stage, ready, selectedTheatre, dispatch]);
-  function patch(value) {
-    dispatch({ type: "patch", value });
-    setError("");
-  }
-  function next() {
-    let missing = [];
-    if (stage === "booknow") missing = validate(state, "location");
-    if (stage === "bookingdetails" || stage === "comboform")
-      missing = validate(state, "theatre");
-    if (
-      [
-        "occassions",
-        "combooccassions",
-        "basicplan",
-        "comboplans",
-        "cakescomponent",
-        "food",
-        "addonscomponent",
-        "combobooking",
-      ].includes(stage)
-    ) {
-      missing = validate(state, "theatre");
-      if (!state.occasion) missing.push("occasion");
-    }
-    if (stage === "bookingsummary" || stage === "checkout")
-      missing = validate(state, "complete");
-    if (missing.length) {
-      setError("Please choose " + missing.join(", ") + ".");
-      return;
-    }
-    if (stage === "checkout") return;
-    router.push(flow[idx + 1]?.[0] || "/booknow");
-  }
+  }, [ready, selectedTheatre, dispatch, state.plan, state.theatre]);
   if (!ready) return <LogoLoader label="Preparing your booking" />;
-  let body;
-  body = (
-    <Extras
-      groups={["cake", "food", "addon"]}
-      state={state}
-      dispatch={dispatch}
-    />
+  const selected = demo.extras.filter(
+    (item) => (state.extras[item.id] || 0) > 0,
   );
+  const count = selected.reduce((sum, item) => sum + state.extras[item.id], 0);
   return (
     <section
       data-no-motion
-      className={
-        "mx-auto w-full max-w-7xl px-3 sm:px-5 lg:px-8" + " py-3 md:py-4"
-      }
+      className="mx-auto w-full max-w-7xl px-3 py-3 sm:px-5 lg:px-8"
     >
-      {idx >= 0 && <RoyalBookingProgress flow={flow} index={idx} />}
       <FestivalBookingAccent />
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-serif text-2xl font-bold sm:text-4xl">{title}</h1>
-        <Link
-          href={combo ? "/booknow" : "/comboform"}
-          className="font-bold text-royal-purple underline"
-        >
-          {combo ? "Basic booking" : "Combo booking"}
-        </Link>
-      </div>
-      <p className="mb-4 rounded-xl border border-gold-border bg-light-lavender p-4 text-sm">
-        Frontend demonstration only — no live availability, real prices,
-        reservations or payments.
-      </p>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(250px,320px)]">
+      <div className="relative isolate overflow-hidden rounded-3xl border border-luxury-gold/40 bg-linear-to-br from-[#510A68] via-[#35094B] to-[#190529] px-4 py-5 text-white-text sm:px-7 sm:py-6">
         <div
-          className={
-            "royal-booking-panel rounded-2xl border border-default-border bg-brand-white p-4 sm:p-3 shadow-sm" +
-            " space-y-4"
-          }
+          aria-hidden="true"
+          className="absolute -right-20 -top-24 -z-10 size-72 rounded-full border border-light-gold/20"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-12 -top-16 -z-10 size-56 rounded-full border border-light-gold/10"
+        />
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-3 flex flex-wrap items-center gap-2 text-xs text-light-gold"
         >
-          {body}
-          {error && (
-            <p
-              role="alert"
-              className="rounded-lg border border-royal-purple bg-light-lavender p-3 font-semibold"
+          <Link href="/" className="hover:underline">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="font-semibold">
+            Add-ons
+          </span>
+        </nav>
+        <p className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-light-gold sm:text-xs">
+          <Sparkles size={16} /> Personalise your celebration
+        </p>
+        <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+          Cakes & celebration <span className="text-light-gold">extras</span>
+        </h1>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+          Choose cakes, refreshments and special add-ons to make your
+          celebration uniquely yours.
+        </p>
+        <nav
+          aria-label="Add-on categories"
+          className="mt-4 flex flex-wrap gap-2"
+        >
+          {categories.map(({ id, title, icon: Icon }) => (
+            <a
+              key={id}
+              href={`#extras-${id}`}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-light-gold/30 bg-white/5 px-3 text-xs font-semibold text-light-gold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-light-gold"
             >
-              {error}{" "}
-              <Link
-                href={combo ? "/comboform" : "/booknow"}
-                className="underline"
-              >
-                Return to venue selection
-              </Link>
-            </p>
-          )}
-          <div className="flex flex-wrap justify-between gap-3 border-t border-default-border pt-3">
+              <Icon size={15} />
+              {title}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div className="my-3 flex items-start gap-2 rounded-xl border border-gold-border bg-light-lavender p-3 text-xs leading-relaxed text-deep-purple sm:text-sm">
+        <Info size={17} className="mt-0.5 shrink-0 text-royal-purple" />
+        <p>
+          <strong>Frontend demonstration only.</strong> No live availability,
+          real prices, reservations or payments.
+        </p>
+      </div>
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,330px)]">
+        <div className="min-w-0">
+          <Extras state={state} dispatch={dispatch} />
+          <div className="mt-4 flex flex-wrap justify-between gap-2">
             <Link
-              className={
-                "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple focus-visible:ring-2 focus-visible:ring-light-gold disabled:cursor-not-allowed disabled:opacity-50 bg-royal-purple text-white-text hover:bg-deep-purple"
-              }
-              href={idx > 0 ? flow[idx - 1][0] : "/packages"}
+              href="/packages"
+              className={`${buttonBase} border border-royal-purple/30 text-royal-purple hover:bg-light-lavender`}
             >
-              <ArrowLeft size={16} /> Back
+              <ArrowLeft size={17} /> Back to packages
             </Link>
-            {stage === "addons" ? (
-              <Link
-                className={
-                  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple focus-visible:ring-2 focus-visible:ring-light-gold disabled:cursor-not-allowed disabled:opacity-50 bg-luxury-gold text-deep-purple hover:bg-light-gold"
-                }
-                href="/booknow"
-              >
-                Start booking
-              </Link>
-            ) : (
-              stage !== "checkout" && (
-                <button
-                  className={
-                    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple focus-visible:ring-2 focus-visible:ring-light-gold disabled:cursor-not-allowed disabled:opacity-50 bg-luxury-gold text-deep-purple hover:bg-light-gold"
-                  }
-                  type="button"
-                  onClick={next}
-                >
-                  Continue
-                </button>
-              )
-            )}
+            <Link
+              href="/comboform"
+              className={`${buttonBase} bg-royal-purple text-white-text hover:bg-deep-purple`}
+            >
+              Combo booking <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
-        <Price state={state} />
+        <Price state={state} selected={selected} count={count} />
       </div>
     </section>
   );

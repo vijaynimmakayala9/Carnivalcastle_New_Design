@@ -3,6 +3,7 @@ import {
   serviceItems,
   serviceTitle,
   serviceDescription,
+  servicePath,
 } from "@/components/OurServices/servicesData";
 import { metadataFor } from "@/lib/seo";
 import { site } from "@/data/site";
@@ -70,8 +71,8 @@ export default function Page() {
           position: index + 1,
           item: {
             "@type": "Service",
-            "@id": `${canonical}#${item.id}`,
-            url: `${canonical}#${item.id}`,
+            "@id": `${site.url}${servicePath(item)}#service`,
+            url: `${site.url}${servicePath(item)}`,
             name: item.name,
             serviceType: item.name,
             description: item.description,

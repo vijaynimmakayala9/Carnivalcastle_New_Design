@@ -24,7 +24,7 @@ import {
   FestivalAccent,
 } from "@/components/Global/FestivalExperience";
 import { site, locations, occasions } from "@/data/site";
-import { serviceItems, serviceFAQs } from "./servicesData";
+import { serviceItems, serviceFAQs, servicePath } from "./servicesData";
 const icons = {
   screening: Film,
   photography: Camera,
@@ -166,79 +166,128 @@ export default function OurServices() {
               </a>
             ))}
           </nav>
-          <div className="mt-4 grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Alternating service showcases: media left on even rows, right on odd rows. */}
+          <div className="mt-5 grid gap-4 sm:gap-5 lg:gap-6">
             {serviceItems.map((item, index) => {
-              const Icon = icons[item.id];
+              const Icon = icons[item.id] || Sparkles;
+              const reversed = index % 2 === 1;
+              const number = String(index + 1).padStart(2, "0");
               return (
                 <article
-                  data-scroll-reveal="up"
                   key={item.id}
                   id={item.id}
                   aria-labelledby={`${item.id}-title`}
-                  className="royal-service-card group flex scroll-mt-56 flex-col overflow-hidden rounded-3xl border border-default-border bg-brand-white shadow-sm transition-shadow hover:shadow-xl motion-reduce:transition-none"
+                  data-scroll-reveal="up"
+                  className={`group relative isolate grid min-w-0 scroll-mt-44 items-center gap-0 rounded-3xl border border-default-border p-2 shadow-sm transition-shadow hover:shadow-lg motion-reduce:transition-none md:grid-cols-2 md:gap-3 md:scroll-mt-56 lg:p-3 ${reversed ? "bg-light-lavender/45" : "bg-brand-white"}`}
                 >
                   <div
-                    className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${cardColors[item.id]}`}
+                    className={`relative min-w-0 self-stretch p-[2px] rounded-[22px] bg-linear-to-br from-[#B58B32] via-[#EBD58A] to-[#D7B64B] shadow-md ${reversed ? "md:col-start-2 md:row-start-1" : "md:col-start-1 md:row-start-1"}`}
                   >
-                    {item.image ? (
-                      <>
-                        <Image
-                          src={item.image}
-                          alt={item.alt}
-                          fill
-                          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 30vw"
-                          className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none"
-                        />
-                        <div className="absolute inset-0 bg-linear-to-t from-deep-purple/85 via-transparent to-deep-purple/20" />
-                      </>
-                    ) : (
-                      <div
+                    <div
+                      className={`relative isolate aspect-[16/10] h-full min-h-0 overflow-hidden rounded-[20px] bg-linear-to-br md:aspect-auto md:min-h-[280px] lg:min-h-[320px] ${cardColors[item.id] || "from-deep-purple to-royal-purple"}`}
+                    >
+                      {item.image ? (
+                        <>
+                          <Image
+                            src={item.image}
+                            alt={item.alt || item.name}
+                            fill
+                            sizes="(max-width: 767px) 94vw, (max-width: 1279px) 48vw, 580px"
+                            className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105 motion-reduce:transition-none"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-linear-to-t from-deep-purple/85 via-transparent to-deep-purple/15"
+                          />
+                        </>
+                      ) : (
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 grid place-items-center text-light-gold"
+                        >
+                          <div className="absolute size-48 rounded-full border border-light-gold/25" />
+                          <div className="absolute size-36 rotate-12 rounded-3xl border border-light-gold/30" />
+                          <div className="absolute size-28 rounded-full bg-light-gold/10 blur-xl" />
+                          <Icon
+                            size={76}
+                            strokeWidth={1.25}
+                            className="relative"
+                          />
+                        </div>
+                      )}
+                      <span
                         aria-hidden="true"
-                        className="absolute inset-0 grid place-items-center text-light-gold"
+                        className="absolute inset-2 rounded-2xl border border-light-gold/25 pointer-events-none"
+                      />
+                      <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-light-gold/40 bg-deep-purple/85 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-light-gold backdrop-blur-sm">
+                        <Icon size={15} aria-hidden="true" />
+                        {item.category}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-3 right-4 font-serif text-5xl font-bold leading-none text-light-gold/80 sm:text-6xl"
                       >
-                        <div className="absolute size-44 rounded-full border border-light-gold/25" />
-                        <div className="absolute size-32 rotate-12 rounded-3xl border border-light-gold/30" />
-                        <Icon size={66} strokeWidth={1.25} />
-                      </div>
-                    )}
-                    <span className="absolute left-4 top-4 grid size-10 place-items-center rounded-xl border border-white/30 bg-deep-purple/85 text-light-gold">
-                      <Icon size={21} aria-hidden="true" />
-                    </span>
-                    <span className="absolute right-4 top-4 rounded-full bg-deep-purple/85 px-3 py-1 text-xs font-semibold text-light-gold">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <p className="absolute bottom-4 left-4 text-xs font-bold uppercase tracking-wider text-white-text">
-                      {item.category}
-                    </p>
+                        {number}
+                      </span>
+                      <p className="absolute bottom-4 left-4 max-w-[72%] font-serif text-xl font-bold leading-tight text-white-text sm:text-2xl">
+                        {item.name}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex flex-1 flex-col p-3 sm:p-4">
+                  <div
+                    className={`relative min-w-0 px-3 py-4 sm:px-5 md:py-5 lg:px-7 ${reversed ? "md:col-start-1 md:row-start-1" : "md:col-start-2 md:row-start-1"}`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-luxury-gold/50 bg-royal-purple text-light-gold shadow-sm">
+                        <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-royal-purple sm:text-xs">
+                        Service {number} · {item.category}
+                      </span>
+                    </div>
                     <h3
                       id={`${item.id}-title`}
-                      className="font-serif text-2xl font-bold text-deep-purple"
+                      className="mt-3 font-serif text-2xl font-bold leading-tight text-deep-purple sm:text-3xl lg:text-4xl"
                     >
                       {item.name}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-secondary-text">
+                    <div
+                      aria-hidden="true"
+                      className="my-3 flex items-center gap-1.5"
+                    >
+                      <span className="h-px w-12 bg-luxury-gold" />
+                      <span className="size-1.5 rotate-45 bg-luxury-gold" />
+                    </div>
+                    <p className="text-sm leading-relaxed text-secondary-text sm:text-base">
                       {item.description}
                     </p>
-                    <ul className="my-5 space-y-2 border-t border-default-border pt-4 text-sm text-primary-text">
-                      {item.highlights.map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2">
-                          <Check
-                            size={17}
-                            aria-hidden="true"
-                            className="mt-0.5 shrink-0 text-royal-purple"
-                          />
-                          {highlight}
+                    <ul className="mt-3 grid gap-2 text-sm text-primary-text">
+                      {(item.highlights || []).map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="flex min-w-0 items-start gap-2"
+                        >
+                          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-royal-purple/10 text-royal-purple">
+                            <Check
+                              size={14}
+                              strokeWidth={2.5}
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="pt-0.5">{highlight}</span>
                         </li>
                       ))}
                     </ul>
                     <Link
-                      href={item.href}
-                      className="mt-auto flex min-h-11 items-center justify-between gap-2 rounded-xl bg-light-lavender px-4 py-3 text-sm font-bold text-royal-purple transition-colors hover:bg-royal-purple hover:text-white-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple"
+                      href={servicePath(item)}
+                      className="mt-4 inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-full border border-[#B58B32] bg-linear-to-r from-[#D7B64B] via-[#F5E4A5] to-[#D7B64B] px-5 py-2.5 text-sm font-bold text-deep-purple shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple sm:w-auto"
                     >
-                      {item.action}
-                      <ArrowRight size={18} aria-hidden="true" />
+                      <span>Explore {item.name}</span>
+                      <ArrowRight
+                        size={18}
+                        aria-hidden="true"
+                        className="shrink-0 transition-transform motion-safe:group-hover:translate-x-1"
+                      />
                     </Link>
                   </div>
                 </article>
