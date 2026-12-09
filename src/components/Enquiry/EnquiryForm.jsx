@@ -18,7 +18,7 @@ export default function EnquiryForm() {
     >
       <FestivalBookingAccent />
       <p className="rounded-lg bg-light-lavender p-3 text-sm">
-        Demo form: no details are sent or saved. For a real enquiry, call
+        Enquiry preview: no details are sent or saved. For a real enquiry, call
         Carnival Castle.
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -101,7 +101,7 @@ export default function EnquiryForm() {
       </button>
       {sent && (
         <p role="status" className="rounded-xl bg-light-lavender p-3">
-          Demo completed. No enquiry was submitted.
+          Preview completed. No enquiry was submitted.
         </p>
       )}
     </form>

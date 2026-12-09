@@ -117,7 +117,7 @@ export default function EnquiryForm() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    // Frontend demonstration only.
+    // Booking preview only.
     // No enquiry details are transmitted or stored.
 
     setSent(true);
@@ -312,12 +312,12 @@ export default function EnquiryForm() {
             </div>
           </div>
           {/* =====================================
-              DEMO INFORMATION
+              ENQUIRY INFORMATION
           ===================================== */}
           <div className="mb-4 flex items-start gap-2 rounded-xl border border-luxury-gold/30 bg-[#FFF8E6] px-3 py-2.5 text-[#765622]">
             <Info size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
             <p className="text-[11px] leading-relaxed sm:text-xs">
-              <strong>Demo enquiry:</strong> No details are sent or saved. For a
+              <strong>Enquiry preview:</strong> No details are sent or saved. For a
               real enquiry, please call Carnival Castle.
             </p>
           </div>
@@ -500,7 +500,7 @@ export default function EnquiryForm() {
             </p>
           </div>
           {/* =====================================
-              DEMO COMPLETION MESSAGE
+              ENQUIRY STATUS
           ===================================== */}
           {sent && (
             <div
@@ -520,7 +520,7 @@ export default function EnquiryForm() {
                     Preview completed!
                   </h4>
                   <p className="mt-1 text-xs leading-relaxed text-secondary-text sm:text-sm">
-                    Your demo enquiry has been completed. No enquiry was
+                    Your enquiry preview has been completed. No enquiry was
                     submitted and no personal details were saved.
                   </p>
                 </div>

@@ -1,7 +1,7 @@
 import BookingDetails from "@/components/BookingDetails/BookingDetails";
 import { metadataFor } from "@/lib/seo";
 export const metadata = metadataFor(
-  "Booking demonstration",
+  "Booking preview",
   "Frontend-only Carnival Castle booking preview.",
   "/bookingdetails",
   false,

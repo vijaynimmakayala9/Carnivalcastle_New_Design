@@ -2,7 +2,7 @@ import RoyalPageHero from "@/components/Global/RoyalPageHero";
 import ProfileDemo from "./ProfileDemo";
 import Link from "next/link";
 export default function Profile() {
-  const title = "Demo Customer Profile";
+  const title = "Customer Profile";
   let content;
   content = <ProfileDemo />;
   return (

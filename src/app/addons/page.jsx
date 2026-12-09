@@ -1,7 +1,7 @@
 import AddOns from "@/components/AddOns/AddOns";
 import { metadataFor } from "@/lib/seo";
 export const metadata = metadataFor(
-  "Booking demonstration",
+  "Booking preview",
   "Frontend-only Carnival Castle booking preview.",
   "/addons",
   false,

@@ -9,7 +9,7 @@ export default function ProfileDemo() {
     <div className="space-y-3" data-no-motion>
       <FestivalBookingAccent />
       <p className="rounded-xl bg-light-lavender p-4">
-        Demo profile only. No login, account or real rewards are connected.
+        Profile preview only. No login, account or real rewards are connected.
       </p>
       <div className="flex flex-wrap gap-2">
         {[
@@ -48,7 +48,7 @@ export default function ProfileDemo() {
           <p className="mt-3">No real bookings are connected.</p>
         ) : tab === "Rewards" ? (
           <>
-            <p className="my-3">{points} demonstration points</p>
+            <p className="my-3">{points} sample points</p>
             <button
               className={
                 "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple focus-visible:ring-2 focus-visible:ring-light-gold disabled:cursor-not-allowed disabled:opacity-50 bg-luxury-gold text-deep-purple hover:bg-light-gold"
@@ -56,13 +56,13 @@ export default function ProfileDemo() {
               disabled={points < 100}
               onClick={() => setPoints((v) => v - 100)}
             >
-              Redeem 100 demo points
+              Redeem 100 sample points
             </button>
           </>
         ) : tab === "Referral" ? (
-          <p className="mt-3">Demo referral code: CASTLE-DEMO</p>
+          <p className="mt-3">Sample referral code: CASTLE-DEMO</p>
         ) : (
-          <p className="mt-3">Demo points redeemed: {250 - points}</p>
+          <p className="mt-3">Sample points redeemed: {250 - points}</p>
         )}
       </div>
     </div>

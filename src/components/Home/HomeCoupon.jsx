@@ -191,12 +191,12 @@ export default function HomeCoupon() {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-secondary-text sm:text-base">
             More celebrations. More savings. More memories. Explore our
-            collection of demo celebration vouchers.
+            collection of sample celebration vouchers.
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-luxury-gold/40 bg-brand-white px-4 py-2">
             <Ticket size={16} className="text-royal-purple" />
             <span className="text-xs font-bold text-royal-purple">
-              {coupons.length} demo vouchers to explore
+              {coupons.length} sample vouchers to explore
             </span>
           </div>
         </div>
@@ -291,7 +291,7 @@ export default function HomeCoupon() {
                       {coupon.amount}
                     </div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--coupon-accent)]">
-                      Demo discount
+                      Illustrative discount
                     </p>
                     {/* Decorative Divider */}
                     <div className="my-4 flex items-center gap-3">
@@ -341,7 +341,7 @@ export default function HomeCoupon() {
                       />
                     </div>
                     <p className="mt-3 text-[10px] text-[var(--coupon-secondary)]/80">
-                      Demo voucher · Not redeemable
+                      Sample voucher · Not redeemable
                     </p>
                   </div>
                 </article>
@@ -400,7 +400,7 @@ export default function HomeCoupon() {
           </p>
         </div>
         {/* ==============================
-            DEMONSTRATION DISCLAIMER
+            VOUCHER INFORMATION
         ============================== */}
         <div
           data-scroll-reveal="fade"
@@ -409,7 +409,7 @@ export default function HomeCoupon() {
           <Info size={16} className="mt-0.5 shrink-0 text-royal-purple" />
           <p className="text-xs leading-relaxed text-secondary-text">
             These vouchers are example discounts for the offline booking
-            demonstration only. They are not real promotions.
+            illustrative only. They are not real promotions.
           </p>
         </div>
       </section>

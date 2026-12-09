@@ -1,11 +1,2 @@
-import ComboOccassions from "@/components/ComboOccassions/ComboOccassions";
-import { metadataFor } from "@/lib/seo";
-export const metadata = metadataFor(
-  "Booking demonstration",
-  "Frontend-only Carnival Castle booking preview.",
-  "/combooccassions",
-  false,
-);
-export default function Page() {
-  return <ComboOccassions />;
-}
+import {redirect} from "next/navigation";
+export default async function Page({searchParams}){const p=await searchParams;const q=new URLSearchParams();for(const [k,v] of Object.entries(p||{}))if(typeof v==="string")q.set(k,v);redirect("/booknow"+(q.size?"?"+q.toString():""));}

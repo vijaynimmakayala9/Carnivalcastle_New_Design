@@ -1,11 +1,2 @@
-import Checkout from "@/components/Checkout/Checkout";
-import { metadataFor } from "@/lib/seo";
-export const metadata = metadataFor(
-  "Booking demonstration",
-  "Frontend-only Carnival Castle booking preview.",
-  "/checkout",
-  false,
-);
-export default function Page() {
-  return <Checkout />;
-}
+import {redirect} from "next/navigation";
+export default async function Page({searchParams}){const p=await searchParams;const q=new URLSearchParams();for(const [k,v] of Object.entries(p||{}))if(typeof v==="string")q.set(k,v);redirect("/bookingsummary"+(q.size?"?"+q.toString():""));}

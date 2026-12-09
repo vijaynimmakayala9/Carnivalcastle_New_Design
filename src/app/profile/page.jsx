@@ -1,8 +1,8 @@
 import Profile from "@/components/Profile/Profile";
 import { metadataFor } from "@/lib/seo";
 export const metadata = metadataFor(
-  "Demo Customer Profile",
-  "Demo Customer Profile at Carnival Castle, Hyderabad.",
+  "Customer Profile",
+  "Customer Profile at Carnival Castle, Hyderabad.",
   "/profile",
   false,
 );

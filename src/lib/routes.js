@@ -41,6 +41,7 @@ export const publicRoutes = [
 export const bookingRoutes = [
   "/booknow",
   "/bookingdetails",
+  "/customer-details",
   "/basicplan",
   "/occassions",
   "/cakescomponent",

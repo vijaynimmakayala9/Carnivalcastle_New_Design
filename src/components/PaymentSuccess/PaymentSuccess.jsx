@@ -18,7 +18,7 @@ export default function PaymentSuccess() {
             ? "/payment-success"
             : state.status === "fail"
               ? "/payment-fail"
-              : "/checkout",
+              : "/bookingsummary",
         ),
       900,
     );
@@ -43,7 +43,7 @@ export default function PaymentSuccess() {
       <FestivalBookingAccent />
       <div
         className={
-          "royal-document rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm" +
+          "cc-status royal-document rounded-2xl border border-default-border bg-brand-white p-3 shadow-sm" +
           " space-y-3 text-center"
         }
       >
@@ -51,19 +51,19 @@ export default function PaymentSuccess() {
           <>
             <div className="mx-auto size-12 rounded-full border-4 border-light-lavender border-t-royal-purple motion-safe:animate-spin" />
             <h1 className="font-serif text-3xl font-bold">
-              Processing demo outcome
+              Processing payment simulation
             </h1>
             <p role="status">No real payment is being processed.</p>
           </>
         ) : (
           <>
-            <CheckCircle className="mx-auto text-royal-purple" size={42} />
+            <CheckCircle className="mx-auto text-royal-purple motion-safe:animate-[cc-pop_.5s_ease-out]" size={42} />
             <h1 className="font-serif text-3xl font-bold">
               {valid
                 ? stage === "payment-success"
-                  ? "Demo completed successfully"
-                  : "Demo payment failed"
-                : "No matching demonstration found"}
+                  ? "Payment simulation completed"
+                  : "Simulated payment failed"
+                : "No matching payment preview found"}
             </h1>
             <p className="text-secondary-text">
               No real booking, transaction or reservation has been created.
@@ -73,12 +73,12 @@ export default function PaymentSuccess() {
             )}
             <div className="flex flex-wrap justify-center gap-3">
               <Link
-                href="/checkout"
+                href="/bookingsummary"
                 className={
                   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-purple focus-visible:ring-2 focus-visible:ring-light-gold disabled:cursor-not-allowed disabled:opacity-50 bg-royal-purple text-white-text hover:bg-deep-purple"
                 }
               >
-                Return to demo checkout
+                Return to booking summary
               </Link>
               <Link
                 href="/"

@@ -1,11 +1,2 @@
-import ComboForm from "@/components/ComboForm/ComboForm";
-import { metadataFor } from "@/lib/seo";
-export const metadata = metadataFor(
-  "Booking demonstration",
-  "Frontend-only Carnival Castle booking preview.",
-  "/comboform",
-  false,
-);
-export default function Page() {
-  return <ComboForm />;
-}
+import {redirect} from "next/navigation";
+export default async function Page({searchParams}){const p=await searchParams;const q=new URLSearchParams();for(const [k,v] of Object.entries(p||{}))if(typeof v==="string")q.set(k,v);redirect("/booknow"+(q.size?"?"+q.toString():""));}

@@ -45,7 +45,7 @@ function CTA({
     </Link>
   );
 }
-function Hero({ title, description, image, home = false }) {
+function Hero({ title, description, image, slug, home = false }) {
   return (
     <MouseParallax home={home}>
       <div
@@ -67,7 +67,7 @@ function Hero({ title, description, image, home = false }) {
             {description}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <CTA magnetic>Book Now</CTA>
+            <CTA href={slug?`/booknow?occasion=${encodeURIComponent(slug)}`:"/booknow"} magnetic>Book Now</CTA>
             {home && (
               <a
                 href="tel:+918341428342"
@@ -143,12 +143,13 @@ export default function OccasionDetail({ occasion: o }) {
   return (
     <>
       <Hero
+        slug={o.slug}
         title={o.name + " celebrations in Hyderabad"}
         description={o.description}
         image={o.image}
       />
       <Section title="Choose your celebration package">
-        <PackageCards packages={packages} />
+        <PackageCards packages={packages} occasion={o.slug} />
       </Section>
       <Section alternate title="Get inspired">
         <Gallery images={gallery} />

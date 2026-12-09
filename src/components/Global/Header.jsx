@@ -77,6 +77,7 @@ const bottomLinks = [
 const bookingPaths = [
   "/booknow",
   "/bookingdetails",
+  "/customer-details",
   "/basicplan",
   "/occassions",
   "/cakescomponent",

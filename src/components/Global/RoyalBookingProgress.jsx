@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   Home,
@@ -12,12 +14,14 @@ import {
   Sparkles,
   ClipboardList,
   Wallet,
+  UserRound,
 } from "lucide-react";
 const icons = {
   Venue: MapPin,
   "Venue & theatre": MapPin,
   "Theatre & slot": Clapperboard,
   Occasion: PartyPopper,
+  "Customer details": UserRound,
   Package: Gift,
   Cake,
   Food: Utensils,
@@ -26,6 +30,8 @@ const icons = {
   Checkout: Wallet,
 };
 export default function RoyalBookingProgress({ flow, index }) {
+  const track=useRef(null);
+  useEffect(()=>{const el=track.current;const active=el?.querySelector('[aria-current="step"]');if(el&&active)el.scrollLeft=active.offsetLeft-el.offsetLeft-(el.clientWidth-active.clientWidth)/2;},[index]);
   if (index < 0 || !flow.length) return null;
   return (
     <div className="mb-3 min-w-0">
@@ -60,11 +66,11 @@ export default function RoyalBookingProgress({ flow, index }) {
         </div>
         <div className="mb-2 h-1 overflow-hidden rounded-full bg-light-lavender">
           <div
-            className="h-full rounded-full bg-luxury-gold"
+            className="h-full rounded-full bg-luxury-gold transition-[width] duration-500 motion-reduce:transition-none"
             style={{ width: `${((index + 1) / flow.length) * 100}%` }}
           />
         </div>
-        <ol className="flex flex-wrap gap-1.5">
+        <ol ref={track} className="cc-step-track">
           {flow.map(([url, label], i) => {
             const Icon = i < index ? Check : icons[label] || Sparkles;
             const content = (
@@ -77,7 +83,7 @@ export default function RoyalBookingProgress({ flow, index }) {
               <li
                 key={url}
                 aria-current={i === index ? "step" : undefined}
-                className={`flex min-w-0 flex-1 basis-[85px] rounded-lg border text-center text-[10px] font-semibold sm:text-xs ${i === index ? "border-gold-border bg-deep-purple text-white" : i < index ? "border-gold-border/50 bg-[#fff8e3] text-deep-purple" : "border-default-border bg-light-lavender text-secondary-text"}`}
+                className={`flex min-w-[100px] flex-1 rounded-lg border text-center text-[10px] font-semibold sm:text-xs ${i === index ? "border-gold-border bg-deep-purple text-white" : i < index ? "border-gold-border/50 bg-[#fff8e3] text-deep-purple" : "border-default-border bg-light-lavender text-secondary-text"}`}
               >
                 {i < index ? (
                   <Link

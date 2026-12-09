@@ -60,9 +60,9 @@ const bookingSteps = [
   },
   {
     id: 5,
-    title: "Demo checkout",
+    title: "Booking summary",
     label: "Your celebration awaits",
-    description: "Review your selections and complete the demo checkout.",
+    description: "Review your selections and complete the booking review.",
     icon: Wallet,
     color: "#34745B",
     background: "#E4F5EC",

@@ -109,7 +109,7 @@ function ExtraCard({ item, category, state, dispatch }) {
           <span className="text-lg font-extrabold text-royal-purple">
             {money(item.price)}
           </span>
-          <span className="text-[11px] text-secondary-text">/ unit · demo</span>
+          <span className="text-[11px] text-secondary-text">/ unit</span>
         </p>
         <div className="mt-auto pt-1">
           {selected ? (
@@ -296,7 +296,7 @@ function Price({ state, selected, count }) {
         </dl>
         <div className="mt-3 rounded-xl border border-luxury-gold/40 bg-light-lavender p-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-bold text-deep-purple">Demo estimate</p>
+            <p className="text-sm font-bold text-deep-purple">Estimated total</p>
             <p
               aria-live="polite"
               className="text-xl font-extrabold tabular-nums text-royal-purple"
@@ -309,7 +309,7 @@ function Price({ state, selected, count }) {
           </p>
         </div>
         <Link
-          href="/booknow"
+          href="/booknow?source=addons"
           className={`${buttonBase} mt-3 w-full bg-linear-to-r from-[#D7B64B] via-[#F5E4A5] to-[#D7B64B] text-deep-purple hover:shadow-md`}
         >
           Start booking <ArrowRight size={18} />
@@ -405,7 +405,7 @@ export default function AddOns({ selectedTheatre } = {}) {
       <div className="my-3 flex items-start gap-2 rounded-xl border border-gold-border bg-light-lavender p-3 text-xs leading-relaxed text-deep-purple sm:text-sm">
         <Info size={17} className="mt-0.5 shrink-0 text-royal-purple" />
         <p>
-          <strong>Frontend demonstration only.</strong> No live availability,
+          <strong>Booking preview only.</strong> No live availability,
           real prices, reservations or payments.
         </p>
       </div>
@@ -420,7 +420,7 @@ export default function AddOns({ selectedTheatre } = {}) {
               <ArrowLeft size={17} /> Back to packages
             </Link>
             <Link
-              href="/comboform"
+              href="/booknow?source=addons"
               className={`${buttonBase} bg-royal-purple text-white-text hover:bg-deep-purple`}
             >
               Combo booking <ArrowRight size={17} />
